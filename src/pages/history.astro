@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const memories = [
+  {
+    no: '01',
+    place: '航坞山下',
+    era: '1970s',
+    title: '赶早集的那条路',
+    excerpt: '天还没亮，村里人已经挑着担子沿山脚走向集市。卖什么不一定记得，脚下的石板路却一直留在记忆里。',
+    author: '一位住在东恩村的居民',
+    symbol: '山',
+    tone: 'hill',
+  },
+  {
+    no: '02',
+    place: '瓜沥老街',
+    era: '1980s',
+    title: '街角修伞铺的下午',
+    excerpt: '木门半开，修伞的人坐在门口等雨停。孩子们围着看他穿线，一下午就这么慢慢过去。',
+    author: '一位老街居民',
+    symbol: '街',
+    tone: 'street',
+  },
+  {
+    no: '03',
+    place: '围垦河道边',
+    era: '1960s',
+    title: '河水涨起来的那个夏天',
+    excerpt: '各家把门板抬到河沿，大人忙着垒土，小孩站在远处看。那段共同出力的日子，后来常常被提起。',
+    author: '一位围垦亲历者',
+    symbol: '河',
+    tone: 'river',
+  },
+];
+---
+
+<BaseLayout title="记忆">
+  <section class="page-hero">
+    <div class="shell page-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> LOCAL MEMORY</p>
+        <h1>地方记忆</h1>
+        <p>一条路、一间铺子、一段河水，都可能是瓜沥共同的过去。从居民的口述里，把那些容易走远的日常留下来。</p>
+      </div>
+      <div class="page-stamp history-stamp" aria-hidden="true">
+        <span>本周新收</span>
+        <strong>3</strong>
+        <small>段记忆</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell content-section">
+    <div class="content-section-heading">
+      <div>
+        <p class="eyebrow">瓜沥之声</p>
+        <h2>听他们讲，这里曾经怎样生活</h2>
+      </div>
+      <p>每条记忆都从一个具体地点和一个年代开始，拼在一起就是地方的时间。</p>
+    </div>
+
+    <div class="memory-grid">
+      {memories.map((memory) => (
+        <article class:list={['memory-card', `memory-${memory.tone}`]}>
+          <div class="memory-art">
+            <span>{memory.no}</span>
+            <strong aria-hidden="true">{memory.symbol}</strong>
+            <i></i>
+          </div>
+          <div class="memory-copy">
+            <div class="memory-location">
+              <span>{memory.place}</span>
+              <b>{memory.era}</b>
+            </div>
+            <h3>{memory.title}</h3>
+            <p>{memory.excerpt}</p>
+            <footer>口述提供 · {memory.author}</footer>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

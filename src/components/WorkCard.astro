@@ -1,0 +1,26 @@
+---
+import type { Work } from '../data/site';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+---
+
+<article class="work-card" data-category={work.category}>
+  <a class="work-card-link" href={`/works/${work.slug}`} aria-label={`查看作品：${work.title}`}>
+    <div class:list={['work-cover', work.cover]}>
+      <span class="cover-index">{work.symbol}</span>
+      <span class="cover-orbit" aria-hidden="true"></span>
+      <span class="cover-caption">{work.shortTitle}</span>
+    </div>
+
+    <div class="work-card-body">
+      <div class="work-card-meta">
+        <h3>{work.title}</h3>
+        <span class="local-badge">🏠 本地创造</span>
+      </div>
+    </div>
+  </a>
+</article>

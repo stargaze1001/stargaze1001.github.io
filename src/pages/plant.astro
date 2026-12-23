@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const ideas = [
+  {
+    no: '01',
+    status: '找搭子',
+    statusKey: 'partner',
+    title: '老人手机课搭子',
+    description: '想约几位熟悉手机操作的邻居，一起帮长辈学会挂号、乘车和视频通话。',
+    author: '阿禾',
+    meta: '想约 2—3 位邻居 · 从周末下午开始',
+    symbol: '教',
+  },
+  {
+    no: '02',
+    status: '点子',
+    statusKey: 'idea',
+    title: '老街口述史采集',
+    description: '先从老街的小店和老住户聊起，把大家还记得的声音、招牌和生活细节留下来。',
+    author: '小北',
+    meta: '刚刚种下 · 想先听听大家记得什么',
+    symbol: '述',
+  },
+  {
+    no: '03',
+    status: '做成过',
+    statusKey: 'done',
+    title: '周末旧物交换',
+    description: '上个月在社区公共空间试办过一次，让闲置书籍、玩具和小家电找到新主人。',
+    author: '芽芽',
+    meta: '已经试办一次 · 参与 12 人',
+    symbol: '换',
+  },
+];
+---
+
+<BaseLayout title="点子池">
+  <section class="page-hero">
+    <div class="shell page-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> COMMUNITY IDEAS</p>
+        <h1>社区灵感池</h1>
+        <p>一个非官方的社区灵感池：种下小点子，找搭子一起试试看。</p>
+      </div>
+      <div class="page-stamp plant-stamp" aria-hidden="true">
+        <span>示例数据</span>
+        <strong>3</strong>
+        <small>个点子</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell plant-declaration-wrap">
+    <aside class="plant-declaration">
+      <strong>共创声明</strong>
+      <p>本项目为学生社会实践与社区共创展示，不代表任何政府、村社或官方机构立场；不接收信访、投诉、举报及涉政策诉求。</p>
+    </aside>
+  </div>
+
+  <section class="shell content-section">
+    <div class="content-section-heading">
+      <div>
+        <p class="eyebrow">示例数据 · 居民点子</p>
+        <h2>从小处开始，一起试试看</h2>
+      </div>
+      <p>不需要完整计划。把一个小想法说清楚，也许就能找到愿意一起试的人。</p>
+    </div>
+
+    <div class="proposal-grid" id="ideas">
+      {ideas.map((idea) => (
+        <article class:list={['proposal-card', `idea-${idea.statusKey}`]}>
+          <div class="proposal-top">
+            <span>{idea.no} · 示例数据</span>
+            <span class="proposal-status">{idea.status}</span>
+          </div>
+          <div class="proposal-art" aria-hidden="true">
+            <span>{idea.symbol}</span>
+            <i></i>
+          </div>
+          <div class="proposal-copy">
+            <h3>{idea.title}</h3>
+            <p>{idea.description}</p>
+          </div>
+          <div class="proposal-footer">
+            <span class="mini-avatar" aria-hidden="true">{idea.author.slice(0, 1)}</span>
+            <div>
+              <b>{idea.author}</b>
+              <small>{idea.meta}</small>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="plant-actions">
+      <a class="button button-primary" href="#ideas">看看点子 <span aria-hidden="true">↓</span></a>
+      <a class="button" href="/community">我也想参与 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
