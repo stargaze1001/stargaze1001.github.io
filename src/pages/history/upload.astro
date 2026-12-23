@@ -3,11 +3,228 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="上传记忆说明">
-  <section class="shell simple-content standalone">
-    <p class="eyebrow">MEMORY GUIDE</p>
-    <h1>上传记忆说明</h1>
-    <p>这里只说明未来如何整理一段地方记忆，不提供真实上传、表单或账号登录。普通居民与深度档案志愿者的说明将在正式阶段分别列出。</p>
-    <p class="simple-note">所有示例内容均为示例数据。公开照片、口述、家族资料或自然发现前，请先确认授权并隐去敏感隐私。</p>
-    <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+  <section class="page-hero">
+    <div class="shell page-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> MEMORY GUIDE</p>
+        <h1>上传记忆说明</h1>
+        <p>先想清楚“整理什么”和“能否公开”，再决定适合普通居民的轻记录，还是适合志愿者的深度整理。</p>
+      </div>
+      <div class="page-stamp history-stamp" aria-hidden="true">
+        <span>无表单</span>
+        <strong>指南</strong>
+        <small>示例数据</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell upload-guide">
+    <aside class="history-declaration upload-declaration">
+      <strong>授权提示</strong>
+      <p>所有示例内容均为示例数据。照片、口述、家族资料和自然发现须先确认授权与隐私边界；公开内容可撤回，不公开原住址、门牌、证件号或私人联系方式。</p>
+    </aside>
+
+    <div class="upload-guide-grid">
+      <article class="upload-path light-path">
+        <div class="upload-path-heading">
+          <span>普通居民 · 轻上传</span>
+          <strong>3 步</strong>
+        </div>
+        <h2>留下一段容易讲清的记忆</h2>
+        <ol>
+          <li><span>01</span><div><b>地点与年代</b><p>写到村、社区或公共地标即可，年代不确定时可以写“约某年代”。</p></div></li>
+          <li><span>02</span><div><b>内容</b><p>用简短文字、口述或照片讲述一件事，并说明哪些内容不公开。</p></div></li>
+          <li><span>03</span><div><b>来源与授权</b><p>说明来自本人、家人或公开资料，并确认是否允许展示及允许展示到哪一步。</p></div></li>
+        </ol>
+      </article>
+
+      <article class="upload-path deep-path">
+        <div class="upload-path-heading">
+          <span>志愿者 / 学生 · 深度档案</span>
+          <strong>6 步</strong>
+        </div>
+        <h2>把线索整理成可核对的档案</h2>
+        <ol>
+          <li><span>01</span><div><b>地点与年代</b><p>区分行政地名、地方称呼和记忆中的位置，标出不确定处。</p></div></li>
+          <li><span>02</span><div><b>补人物事件</b><p>写明人物关系、事件经过和讲述者视角，避免把回忆直接写成定论。</p></div></li>
+          <li><span>03</span><div><b>补文献</b><p>列出旧报、方志、碑刻、旧照或公开资料的出处与版本。</p></div></li>
+          <li><span>04</span><div><b>记自然物与现场</b><p>自然观察记录天气、生境和日期；古建遗址记录可见细节，不采集、不移动实物。</p></div></li>
+          <li><span>05</span><div><b>写清考据依据</b><p>分别标记口述、文献、实地观察和待核实内容，注明不同材料是否互相印证。</p></div></li>
+          <li><span>06</span><div><b>确认权限</b><p>逐项确认人物、家属、摄影、录音、族谱和精确点位的公开或限制范围。</p></div></li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="upload-guide-note">
+      <p>本页没有上传控件、输入表单或账号登录；当前仅展示真实阶段之前的整理步骤。</p>
+      <div>
+        <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+        <a class="button" href="/history/contribute">看看如何补充线索 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .upload-guide {
+    padding-block: 34px 90px;
+  }
+
+  .history-declaration {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 18px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .history-declaration strong {
+    padding: 4px 10px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.66rem;
+  }
+
+  .history-declaration p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .upload-guide-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .upload-path {
+    padding: 28px;
+    text-align: left;
+    border: 1px solid var(--ink);
+  }
+
+  .light-path {
+    background: #efbd58;
+  }
+
+  .deep-path {
+    background: #a9ccb8;
+  }
+
+  .upload-path-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(23, 62, 53, 0.35);
+  }
+
+  .upload-path-heading span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .upload-path-heading strong {
+    font-family: var(--display);
+    font-size: 1.4rem;
+  }
+
+  .upload-path h2 {
+    margin: 28px 0 22px;
+    font-family: var(--display);
+    font-size: 1.7rem;
+  }
+
+  .upload-path ol {
+    display: grid;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .upload-path li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 11px;
+  }
+
+  .upload-path li > span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .upload-path li b {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--display);
+    font-size: 0.92rem;
+  }
+
+  .upload-path li p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.7;
+  }
+
+  .upload-guide-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .upload-guide-note p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.77rem;
+  }
+
+  .upload-guide-note > div {
+    flex: none;
+    display: flex;
+    gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .upload-guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .upload-guide-note {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .history-declaration {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .upload-path {
+      padding: 21px;
+    }
+
+    .upload-guide-note > div {
+      align-items: stretch;
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+</style>

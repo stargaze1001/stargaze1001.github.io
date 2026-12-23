@@ -1,84 +1,530 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const memories = [
-  {
-    no: '01',
-    place: '航坞山下',
-    era: '1970s',
-    title: '赶早集的那条路',
-    excerpt: '天还没亮，村里人已经挑着担子沿山脚走向集市。卖什么不一定记得，脚下的石板路却一直留在记忆里。',
-    author: '一位住在东恩村的居民',
-    symbol: '山',
-    tone: 'hill',
-  },
-  {
-    no: '02',
-    place: '瓜沥老街',
-    era: '1980s',
-    title: '街角修伞铺的下午',
-    excerpt: '木门半开，修伞的人坐在门口等雨停。孩子们围着看他穿线，一下午就这么慢慢过去。',
-    author: '一位老街居民',
-    symbol: '街',
-    tone: 'street',
-  },
-  {
-    no: '03',
-    place: '围垦河道边',
-    era: '1960s',
-    title: '河水涨起来的那个夏天',
-    excerpt: '各家把门板抬到河沿，大人忙着垒土，小孩站在远处看。那段共同出力的日子，后来常常被提起。',
-    author: '一位围垦亲历者',
-    symbol: '河',
-    tone: 'river',
-  },
-];
+import HistoryCard from '../components/HistoryCard.astro';
+import {
+  dimensionFilters,
+  featuredTopicEntries,
+  historyEntries,
+  historyGroups,
+  locationFilters,
+} from '../data/history';
 ---
 
-<BaseLayout title="记忆">
-  <section class="page-hero">
+<BaseLayout title="地方记忆与自然人文发现档案">
+  <section class="page-hero history-hero">
     <div class="shell page-hero-inner">
       <div>
-        <p class="eyebrow"><span></span> LOCAL MEMORY</p>
-        <h1>地方记忆</h1>
-        <p>一条路、一间铺子、一段河水，都可能是瓜沥共同的过去。从居民的口述里，把那些容易走远的日常留下来。</p>
+        <p class="eyebrow"><span></span> LOCAL ARCHIVE · 示例数据</p>
+        <h1>瓜沥地方记忆与自然人文发现档案</h1>
+        <p>从个人口述、家族物件到地方古建与山林观察，把散落的线索整理成可以继续补充的长期档案。</p>
       </div>
       <div class="page-stamp history-stamp" aria-hidden="true">
         <span>示例数据</span>
-        <strong>3</strong>
-        <small>段记忆</small>
+        <strong>{historyEntries.length}</strong>
+        <small>条线索</small>
       </div>
     </div>
   </section>
 
-  <section class="shell content-section">
-    <div class="content-section-heading">
+  <div class="shell history-declaration-wrap">
+    <aside class="history-declaration">
+      <strong>档案声明</strong>
+      <p>民间记录与学生实践整理，不代表官方史志定论；本页内容均为示例假数据；公开需授权；不接收信访投诉。</p>
+    </aside>
+  </div>
+
+  <section class="shell history-portals" aria-labelledby="portal-title">
+    <div class="history-heading">
       <div>
-        <p class="eyebrow">瓜沥之声</p>
-        <h2>听他们讲，这里曾经怎样生活</h2>
+        <p class="eyebrow">三类入口</p>
+        <h2 id="portal-title">从你最熟悉的地方开始</h2>
       </div>
-      <p>每条记忆都从一个具体地点和一个年代开始，拼在一起就是地方的时间。</p>
+      <p>入口不是身份区隔，只是帮助读者从不同大小的生活尺度进入档案。</p>
     </div>
 
-    <div class="memory-grid">
-      {memories.map((memory) => (
-        <article class:list={['memory-card', `memory-${memory.tone}`]}>
-          <div class="memory-art">
-            <span>{memory.no} · 示例数据</span>
-            <strong aria-hidden="true">{memory.symbol}</strong>
-            <i></i>
-          </div>
-          <div class="memory-copy">
-            <div class="memory-location">
-              <span>{memory.place}</span>
-              <b>{memory.era}</b>
+    <div class="history-portal-grid">
+      {historyGroups.map((group, index) => {
+        const count = historyEntries.filter((entry) => entry.group === group.key).length;
+        return (
+          <a class:list={['history-portal-card', `portal-${group.key}`]} href={`#collection-${group.key}`}>
+            <span class="portal-no">0{index + 1}</span>
+            <div>
+              <p>示例数据 · {count} 条</p>
+              <h3>{group.label}</h3>
+              <span>{group.description}</span>
             </div>
-            <h3>{memory.title}</h3>
-            <p>{memory.excerpt}</p>
-            <footer>口述提供 · {memory.author}</footer>
+            <b aria-hidden="true">↓</b>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="shell history-filter-panel" aria-labelledby="filter-title">
+    <div class="history-filter-heading">
+      <div>
+        <p class="eyebrow">联动筛选</p>
+        <h2 id="filter-title">按地点与维度找线索</h2>
+      </div>
+      <p aria-live="polite">当前显示 <strong id="history-visible-count">{historyEntries.length}</strong> 条示例数据</p>
+    </div>
+
+    <div class="history-filter-row">
+      <span>地点</span>
+      <div>
+        {locationFilters.map((filter, index) => (
+          <button
+            type="button"
+            class:list={{ selected: index === 0 }}
+            data-history-location={filter.key}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="history-filter-row">
+      <span>维度</span>
+      <div>
+        {dimensionFilters.map((filter, index) => (
+          <button
+            type="button"
+            class:list={{ selected: index === 0 }}
+            data-history-dimension={filter.key}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="history-feature-topic" id="featured">
+    <div class="shell">
+      <div class="history-heading light">
+        <div>
+          <p class="eyebrow">专题策展 · 示例数据</p>
+          <h2>《围垦记忆：向潮水夺地》</h2>
+        </div>
+        <p>用三段不同类型、互相待考的线索，示范如何把一个地方主题整理成可继续补充的策展。</p>
+      </div>
+      <div class="history-card-grid feature-topic-grid">
+        {featuredTopicEntries.map((entry) => <HistoryCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <div class="shell history-collections">
+    {historyGroups.map((group) => (
+      <section
+        class="history-collection"
+        id={`collection-${group.key}`}
+        data-history-section
+        aria-labelledby={`title-${group.key}`}
+      >
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">示例数据 · 长期档案</p>
+            <h2 id={`title-${group.key}`}>{group.label}</h2>
           </div>
-        </article>
-      ))}
+          <p>{group.description}</p>
+        </div>
+        <div class="history-card-grid">
+          {historyEntries
+            .filter((entry) => entry.group === group.key)
+            .map((entry) => <HistoryCard entry={entry} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="shell history-guidance">
+    <div>
+      <p class="eyebrow">关于这些示例</p>
+      <h2>不是定论，而是一套可被补充和纠错的档案方法</h2>
+      <p>所有人物、年代、地点、授权与可信度均为演示数据。真实采集时，须先取得口述、照片、家族资料和自然发现相关权利人的明确同意。</p>
+    </div>
+    <div class="history-guidance-links">
+      <a href="/history/upload">看看如何整理记忆 <span aria-hidden="true">→</span></a>
+      <a href="/history/contribute">认领发现 / 补充线索 <span aria-hidden="true">→</span></a>
+      <a href="/history/roam">进入游子模式占位 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const locationButtons = document.querySelectorAll<HTMLButtonElement>('[data-history-location]');
+  const dimensionButtons = document.querySelectorAll<HTMLButtonElement>('[data-history-dimension]');
+  const historyCards = document.querySelectorAll<HTMLElement>('.history-collection [data-history-card]');
+  const historySections = document.querySelectorAll<HTMLElement>('[data-history-section]');
+  const visibleCount = document.querySelector<HTMLElement>('#history-visible-count');
+
+  let selectedLocation = 'all';
+  let selectedDimension = 'all';
+
+  const updateHistoryFilters = () => {
+    let count = 0;
+
+    historyCards.forEach((card) => {
+      const matchesLocation =
+        selectedLocation === 'all' || card.dataset.location === selectedLocation;
+      const matchesDimension =
+        selectedDimension === 'all' || card.dataset.dimension === selectedDimension;
+      const isVisible = matchesLocation && matchesDimension;
+
+      card.hidden = !isVisible;
+      if (isVisible) count += 1;
+    });
+
+    historySections.forEach((section) => {
+      section.hidden = !section.querySelector('[data-history-card]:not([hidden])');
+    });
+
+    if (visibleCount) visibleCount.textContent = String(count);
+  };
+
+  const bindFilter = (
+    buttons: NodeListOf<HTMLButtonElement>,
+    attribute: 'historyLocation' | 'historyDimension',
+    onSelect: (value: string) => void,
+  ) => {
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset[attribute] ?? 'all';
+        buttons.forEach((item) => {
+          const isSelected = item === button;
+          item.classList.toggle('selected', isSelected);
+          item.setAttribute('aria-pressed', String(isSelected));
+        });
+        onSelect(value);
+        updateHistoryFilters();
+      });
+    });
+  };
+
+  bindFilter(locationButtons, 'historyLocation', (value) => {
+    selectedLocation = value;
+  });
+
+  bindFilter(dimensionButtons, 'historyDimension', (value) => {
+    selectedDimension = value;
+  });
+</script>
+
+<style>
+  .history-hero h1 {
+    max-width: 850px;
+  }
+
+  .history-declaration-wrap {
+    margin-top: 24px;
+  }
+
+  .history-declaration {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 18px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .history-declaration strong {
+    padding: 4px 10px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.66rem;
+  }
+
+  .history-declaration p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .history-portals,
+  .history-collections {
+    padding-block: 76px 0;
+  }
+
+  .history-heading,
+  .history-filter-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 28px;
+  }
+
+  .history-heading h2,
+  .history-filter-heading h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.25;
+  }
+
+  .history-heading > p,
+  .history-filter-heading > p {
+    max-width: 370px;
+    margin: 0 0 4px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    text-align: left;
+  }
+
+  .history-heading.light h2 {
+    color: var(--cream);
+  }
+
+  .history-heading.light > p {
+    color: rgba(255, 250, 240, 0.65);
+  }
+
+  .history-portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .history-portal-card {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 23px;
+    text-align: left;
+    border: 1px solid var(--ink);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .history-portal-card:hover {
+    transform: translate(-3px, -4px);
+    box-shadow: 6px 7px 0 var(--ink);
+  }
+
+  .portal-memory {
+    background: #e9876e;
+  }
+
+  .portal-archive {
+    background: #a9ccb8;
+  }
+
+  .portal-discovery {
+    background: #efbd58;
+  }
+
+  .portal-no {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .history-portal-card p {
+    margin: 0 0 5px;
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+  .history-portal-card h3 {
+    margin: 0 0 9px;
+    font-family: var(--display);
+    font-size: 1.55rem;
+  }
+
+  .history-portal-card div > span {
+    font-size: 0.78rem;
+  }
+
+  .history-portal-card > b {
+    align-self: flex-end;
+    font-size: 1.25rem;
+  }
+
+  .history-filter-panel {
+    margin-top: 28px;
+    padding: 28px;
+    background: var(--cream);
+    border: 1px solid var(--ink);
+  }
+
+  .history-filter-heading {
+    margin-bottom: 22px;
+  }
+
+  .history-filter-heading strong {
+    color: var(--coral);
+    font-family: var(--display);
+    font-size: 1.1rem;
+  }
+
+  .history-filter-row {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    align-items: start;
+    gap: 13px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  .history-filter-row + .history-filter-row {
+    margin-top: 12px;
+  }
+
+  .history-filter-row > span {
+    padding-top: 7px;
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .history-filter-row > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .history-filter-row button {
+    padding: 6px 13px;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .history-filter-row button:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .history-filter-row button.selected {
+    color: var(--cream);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .history-feature-topic {
+    margin-top: 76px;
+    padding-block: 82px;
+    color: var(--cream);
+    background: var(--ink);
+  }
+
+  .history-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .feature-topic-grid {
+    align-items: stretch;
+  }
+
+  .history-collection[hidden] {
+    display: none;
+  }
+
+  .history-guidance {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+    margin-block: 85px;
+    padding: 34px;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .history-guidance h2 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 1.8rem;
+    line-height: 1.4;
+  }
+
+  .history-guidance p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  .history-guidance-links {
+    display: grid;
+    gap: 9px;
+  }
+
+  .history-guidance-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 14px;
+    color: var(--cream);
+    background: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .history-portal-grid,
+    .history-card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .history-guidance {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .history-declaration,
+    .history-portal-grid,
+    .history-card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .history-declaration {
+      gap: 9px;
+    }
+
+    .history-heading,
+    .history-filter-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .history-filter-panel {
+      padding: 20px;
+    }
+
+    .history-filter-row {
+      grid-template-columns: 1fr;
+    }
+
+    .history-portals,
+    .history-collections {
+      padding-top: 58px;
+    }
+
+    .history-feature-topic {
+      margin-top: 58px;
+      padding-block: 62px;
+    }
+
+    .history-guidance {
+      margin-block: 62px;
+      padding: 24px;
+    }
+  }
+</style>

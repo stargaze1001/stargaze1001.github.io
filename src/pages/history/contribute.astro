@@ -3,11 +3,214 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="认领发现与补充线索">
-  <section class="shell simple-content standalone">
-    <p class="eyebrow">CLAIM & CONTRIBUTE</p>
-    <h1>认领发现 / 一起考证 / 补充线索</h1>
-    <p>如果你认识某处地点、某位人物、某张老照片或某段口述，可以帮助补充来源、时间、地点与授权情况。</p>
-    <p class="simple-note">本页仅为说明占位，没有站内表单。所有示例内容均为示例数据，不接收信访、投诉或涉政策诉求。</p>
-    <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+  <section class="page-hero">
+    <div class="shell page-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> CLAIM & CONTRIBUTE</p>
+        <h1>认领发现 / 一起考证 / 补充线索</h1>
+        <p>如果你认识某处地点、某位人物、某张老照片或某段口述，可以从一条具体线索开始，把来源、时间、地点和授权讲清楚。</p>
+      </div>
+      <div class="page-stamp history-stamp" aria-hidden="true">
+        <span>无表单</span>
+        <strong>一起</strong>
+        <small>慢慢求证</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell contribute-guide">
+    <aside class="contribute-notice">
+      <strong>说明</strong>
+      <p>本页仅为无表单说明占位。所有示例内容均为示例数据，不代表官方史志定论；不接收信访、投诉或涉政策诉求，也不设置官方审核账号或在线受理入口。</p>
+    </aside>
+
+    <div class="contribute-grid">
+      <article id="claim">
+        <span>01 · CLAIM</span>
+        <h2>认领发现</h2>
+        <p>如果你知道一处地点、古建、遗址、自然观察或人物线索从哪里来，可以认领它，并说明自己与该线索的关系。</p>
+        <ul>
+          <li>能确认的地点或人物范围</li>
+          <li>信息来源和已有出处</li>
+          <li>哪些内容可以公开</li>
+        </ul>
+      </article>
+
+      <article id="research">
+        <span>02 · RESEARCH</span>
+        <h2>一起考证</h2>
+        <p>面对年代、名称、族属或物种疑点，把口述、文献、旧照和实地看到的内容分开记录，不急着下结论。</p>
+        <ul>
+          <li>写下证据来自哪里</li>
+          <li>标出互相矛盾的说法</li>
+          <li>注明还没有确认的部分</li>
+        </ul>
+      </article>
+
+      <article id="clue">
+        <span>03 · CLUE</span>
+        <h2>补充线索</h2>
+        <p>一封信、一张旧照、一段方言称呼或一条自然观察，都可以帮助现有记录继续生长；隐私内容先征得授权。</p>
+        <ul>
+          <li>补充时间、地点或人物关系</li>
+          <li>说明物件或照片的授权</li>
+          <li>发现错误时写明依据</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="contribute-correct" id="correct">
+      <div>
+        <p class="eyebrow">发现错误怎么办</p>
+        <h2>提供纠错，不急着抹掉上一版</h2>
+        <p>纠错时请保留原说法、提出新依据，并说明是否涉及隐私、授权撤回或版权问题。所有记录都应当能看出“谁补充、依据是什么、还有哪些待核实”。</p>
+      </div>
+      <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .contribute-guide {
+    padding-block: 34px 90px;
+  }
+
+  .contribute-notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 18px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .contribute-notice strong {
+    padding: 4px 10px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.66rem;
+  }
+
+  .contribute-notice p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .contribute-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .contribute-grid article {
+    min-height: 390px;
+    padding: 26px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--ink);
+  }
+
+  .contribute-grid article:nth-child(1) {
+    background: #efbd58;
+  }
+
+  .contribute-grid article:nth-child(2) {
+    background: #a9ccb8;
+  }
+
+  .contribute-grid article:nth-child(3) {
+    background: #e9876e;
+  }
+
+  .contribute-grid article > span {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .contribute-grid h2 {
+    margin: 62px 0 12px;
+    font-family: var(--display);
+    font-size: 1.65rem;
+  }
+
+  .contribute-grid p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+
+  .contribute-grid ul {
+    display: grid;
+    gap: 6px;
+    margin: 21px 0 0;
+    padding: 17px 0 0 18px;
+    border-top: 1px solid rgba(23, 62, 53, 0.35);
+    font-size: 0.72rem;
+  }
+
+  .contribute-correct {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    margin-top: 24px;
+    padding: 30px;
+    color: var(--cream);
+    text-align: left;
+    background: var(--ink);
+  }
+
+  .contribute-correct .eyebrow {
+    color: var(--yellow);
+  }
+
+  .contribute-correct h2 {
+    margin: 0 0 9px;
+    font-family: var(--display);
+    font-size: 1.65rem;
+  }
+
+  .contribute-correct p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: rgba(255, 250, 240, 0.67);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 900px) {
+    .contribute-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contribute-grid article {
+      min-height: 320px;
+    }
+
+    .contribute-correct {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contribute-notice {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .contribute-grid article {
+      min-height: 0;
+      padding: 22px;
+    }
+
+    .contribute-correct {
+      padding: 24px;
+    }
+  }
+</style>

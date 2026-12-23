@@ -1,0 +1,224 @@
+---
+import {
+  historyDimensionLabels,
+  historyGroups,
+  type HistoryEntry,
+} from '../data/history';
+
+interface Props {
+  entry: HistoryEntry;
+}
+
+const { entry } = Astro.props;
+const groupLabel =
+  historyGroups.find((group) => group.key === entry.group)?.label ?? '地方记忆';
+const symbolByDimension = {
+  personal: '人',
+  family: '家',
+  local: '档',
+  nature: '山',
+};
+const symbol = symbolByDimension[entry.dimension];
+---
+
+<article
+  class:list={['history-entry-card', `history-${entry.dimension}`]}
+  data-history-card
+  data-location={entry.locationKey}
+  data-dimension={entry.dimension}
+>
+  <a href={`/history/memories/${entry.id}`} aria-label={`查看示例档案：${entry.title}`}>
+    <div class="history-card-art">
+      <span class="history-sample-badge">示例数据</span>
+      <strong aria-hidden="true">{symbol}</strong>
+      <i aria-hidden="true"></i>
+    </div>
+    <div class="history-card-copy">
+      <div class="history-card-meta">
+        <span>{entry.location}</span>
+        <b>{entry.era}</b>
+      </div>
+      <p class="history-card-type">{groupLabel} · {historyDimensionLabels[entry.dimension]}</p>
+      <h3>{entry.title}</h3>
+      <p>{entry.summary}</p>
+      <div class="history-card-status">
+        <span>{entry.credibility}</span>
+        <span>{entry.progress}</span>
+        <span>授权：{entry.permission}</span>
+      </div>
+      <footer>查看示例档案 <b aria-hidden="true">↗</b></footer>
+    </div>
+  </a>
+</article>
+
+<style>
+  .history-entry-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--ink);
+  }
+
+  .history-entry-card[hidden] {
+    display: none;
+  }
+
+  .history-entry-card > a {
+    display: block;
+    height: 100%;
+  }
+
+  .history-card-art {
+    position: relative;
+    height: 170px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--sky);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .history-family .history-card-art {
+    background: #efbd58;
+  }
+
+  .history-personal .history-card-art {
+    background: #e9876e;
+  }
+
+  .history-local .history-card-art {
+    background: #a9ccb8;
+  }
+
+  .history-nature .history-card-art {
+    background: #b9cf91;
+  }
+
+  .history-card-art::before {
+    position: absolute;
+    width: 127px;
+    height: 127px;
+    content: '';
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .history-card-art strong {
+    position: relative;
+    z-index: 1;
+    font-family: var(--display);
+    font-size: 4.8rem;
+    line-height: 1;
+    transform: rotate(-5deg);
+  }
+
+  .history-card-art i {
+    position: absolute;
+    right: 18px;
+    bottom: 17px;
+    width: 26px;
+    height: 26px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+
+  .history-sample-badge {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    left: 13px;
+    padding: 3px 8px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.61rem;
+    font-weight: 700;
+  }
+
+  .history-card-copy {
+    padding: 20px;
+    text-align: left;
+  }
+
+  .history-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+
+  .history-card-meta span {
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  .history-card-meta b {
+    flex: none;
+    padding: 2px 8px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.58rem;
+  }
+
+  .history-card-type {
+    margin: 0 0 5px !important;
+    color: var(--coral) !important;
+    font-size: 0.63rem !important;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .history-entry-card h3 {
+    margin: 0 0 9px;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    line-height: 1.45;
+  }
+
+  .history-entry-card h3 + p {
+    min-height: 76px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .history-card-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 14px;
+  }
+
+  .history-card-status span {
+    padding: 2px 7px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.55rem;
+  }
+
+  .history-entry-card footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.69rem;
+    font-weight: 700;
+  }
+
+  .history-entry-card footer b {
+    font-size: 0.92rem;
+    transition: transform 180ms ease;
+  }
+
+  .history-entry-card > a:hover footer b {
+    transform: translate(3px, -3px);
+  }
+</style>
