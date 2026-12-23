@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { works } from '../../data/site';
+import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
   return works.map((work) => ({
@@ -16,9 +17,9 @@ const { work } = Astro.props;
   <article class="work-detail">
     <div class="shell">
       <nav class="breadcrumb" aria-label="面包屑">
-        <a href="/">首页</a>
+        <a href={withBase('/')}>首页</a>
         <span aria-hidden="true">/</span>
-        <a href="/works">技术实验</a>
+        <a href={withBase('/works')}>技术实验</a>
         <span aria-hidden="true">/</span>
         <span>{work.title}</span>
       </nav>
@@ -141,7 +142,7 @@ const { work } = Astro.props;
       </div>
 
       <div class="detail-back">
-        <a href="/works">← 返回技术实验</a>
+        <a href={withBase('/works')}>← 返回技术实验</a>
       </div>
     </div>
   </article>

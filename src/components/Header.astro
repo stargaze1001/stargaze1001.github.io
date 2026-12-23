@@ -1,4 +1,6 @@
 ---
+import { stripBase, withBase } from '../lib/url';
+
 const navItems = [
   { href: '/', label: '首页' },
   { href: '/history', label: '记忆' },
@@ -6,14 +8,14 @@ const navItems = [
   { href: '/cloud', label: '云瓜沥' },
 ];
 
-const pathname = Astro.url.pathname;
+const pathname = stripBase(Astro.url.pathname);
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="沥沥在目首页">
+    <a class="brand" href={withBase('/')} aria-label="沥沥在目首页">
       <span class="brand-mark" aria-hidden="true">沥</span>
       <span class="brand-copy">
         <strong>沥沥在目</strong>
@@ -24,7 +26,7 @@ const isActive = (href: string) =>
     <nav class="main-nav" aria-label="主导航">
       {navItems.map((item) => (
         <a
-          href={item.href}
+          href={withBase(item.href)}
           class:list={{ active: isActive(item.href) }}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >

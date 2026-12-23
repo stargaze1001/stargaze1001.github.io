@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
 import {
   historyDimensionLabels,
   historyEntries,
@@ -24,7 +25,7 @@ const waveform = [22, 40, 29, 66, 48, 28, 72, 52, 34, 61, 38, 78, 46, 26, 54, 31
   <article class="history-detail-page">
     <div class="shell">
       <nav class="breadcrumb" aria-label="面包屑">
-        <a href="/history">地方档案</a>
+        <a href={withBase('/history')}>地方档案</a>
         <span aria-hidden="true">/</span>
         <span>{entry.title}</span>
       </nav>
@@ -126,14 +127,14 @@ const waveform = [22, 40, 29, 66, 48, 28, 72, 52, 34, 61, 38, 78, 46, 26, 54, 31
           <p>所有入口均为无表单说明，不接收信访投诉，也不构成官方审核流程。</p>
         </div>
         <div class="history-contribute-actions">
-          <a href="/history/contribute#claim">认领发现 <span aria-hidden="true">→</span></a>
-          <a href="/history/contribute#clue">补充线索 <span aria-hidden="true">→</span></a>
-          <a href="/history/contribute#correct">提供纠错 <span aria-hidden="true">→</span></a>
+          <a href={withBase('/history/contribute#claim')}>认领发现 <span aria-hidden="true">→</span></a>
+          <a href={withBase('/history/contribute#clue')}>补充线索 <span aria-hidden="true">→</span></a>
+          <a href={withBase('/history/contribute#correct')}>提供纠错 <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <div class="detail-back">
-        <a href="/history">← 返回地方档案</a>
+        <a href={withBase('/history')}>← 返回地方档案</a>
       </div>
     </div>
   </article>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <BaseLayout title="游子模式">
@@ -8,6 +9,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h1>游子模式</h1>
     <p>为离开瓜沥、但还想从声音、地点和年代重新靠近家乡的人预留的浏览入口。</p>
     <p class="simple-note">当前为说明占位，不需要登录，也没有实时互动。页面中的地方记忆均为示例数据。</p>
-    <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+    <a class="button button-primary" href={withBase('/history')}>返回地方档案 <span aria-hidden="true">→</span></a>
   </section>
 </BaseLayout>

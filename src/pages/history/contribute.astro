@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <BaseLayout title="认领发现与补充线索">
@@ -65,7 +66,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <h2>提供纠错，不急着抹掉上一版</h2>
         <p>纠错时请保留原说法、提出新依据，并说明是否涉及隐私、授权撤回或版权问题。所有记录都应当能看出“谁补充、依据是什么、还有哪些待核实”。</p>
       </div>
-      <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
+      <a class="button button-primary" href={withBase('/history')}>返回地方档案 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

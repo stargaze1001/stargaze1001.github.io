@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <BaseLayout title="上传记忆说明">
@@ -58,8 +59,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="upload-guide-note">
       <p>本页没有上传控件、输入表单或账号登录；当前仅展示真实阶段之前的整理步骤。</p>
       <div>
-        <a class="button button-primary" href="/history">返回地方档案 <span aria-hidden="true">→</span></a>
-        <a class="button" href="/history/contribute">看看如何补充线索 <span aria-hidden="true">→</span></a>
+        <a class="button button-primary" href={withBase('/history')}>返回地方档案 <span aria-hidden="true">→</span></a>
+        <a class="button" href={withBase('/history/contribute')}>看看如何补充线索 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

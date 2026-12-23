@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
 
 const ideas = [
   {
@@ -95,7 +96,7 @@ const ideas = [
 
     <div class="plant-actions">
       <a class="button button-primary" href="#ideas">看看点子 <span aria-hidden="true">↓</span></a>
-      <a class="button" href="/community">我也想参与 <span aria-hidden="true">→</span></a>
+      <a class="button" href={withBase('/community')}>我也想参与 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

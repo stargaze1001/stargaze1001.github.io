@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
 
 const guides = [
   {
@@ -230,7 +231,7 @@ const sampleCards = [
             <strong>{guide.subtitle}</strong>
             <p>{guide.text}</p>
             <div>
-              {guide.links.map((link) => <a href={link.href}>{link.label} <b aria-hidden="true">→</b></a>)}
+              {guide.links.map((link) => <a href={withBase(link.href)}>{link.label} <b aria-hidden="true">→</b></a>)}
             </div>
           </article>
         ))}
@@ -265,7 +266,7 @@ const sampleCards = [
           <div><strong>4</strong><span>待核实</span></div>
         </div>
         <p class="demo-disclaimer">演示数据：不代表真实收稿量、审核结果或实时进度。</p>
-        <a href="/history/contribute">了解如何认领投稿或补充线索 <span aria-hidden="true">→</span></a>
+        <a href={withBase('/history/contribute')}>了解如何认领投稿或补充线索 <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>

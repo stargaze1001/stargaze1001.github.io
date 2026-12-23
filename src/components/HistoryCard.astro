@@ -4,6 +4,7 @@ import {
   historyGroups,
   type HistoryEntry,
 } from '../data/history';
+import { withBase } from '../lib/url';
 
 interface Props {
   entry: HistoryEntry;
@@ -27,7 +28,7 @@ const symbol = symbolByDimension[entry.dimension];
   data-location={entry.locationKey}
   data-dimension={entry.dimension}
 >
-  <a href={`/history/memories/${entry.id}`} aria-label={`查看示例档案：${entry.title}`}>
+  <a href={withBase(`/history/memories/${entry.id}`)} aria-label={`查看示例档案：${entry.title}`}>
     <div class="history-card-art">
       <span class="history-sample-badge">示例数据</span>
       <strong aria-hidden="true">{symbol}</strong>

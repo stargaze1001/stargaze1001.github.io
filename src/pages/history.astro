@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HistoryCard from '../components/HistoryCard.astro';
+import { withBase } from '../lib/url';
 import {
   dimensionFilters,
   featuredTopicEntries,
@@ -148,9 +149,9 @@ import {
       <p>所有人物、年代、地点、授权与可信度均为演示数据。真实采集时，须先取得口述、照片、家族资料和自然发现相关权利人的明确同意。</p>
     </div>
     <div class="history-guidance-links">
-      <a href="/history/upload">看看如何整理记忆 <span aria-hidden="true">→</span></a>
-      <a href="/history/contribute">认领发现 / 补充线索 <span aria-hidden="true">→</span></a>
-      <a href="/history/roam">进入游子模式占位 <span aria-hidden="true">→</span></a>
+      <a href={withBase('/history/upload')}>看看如何整理记忆 <span aria-hidden="true">→</span></a>
+      <a href={withBase('/history/contribute')}>认领发现 / 补充线索 <span aria-hidden="true">→</span></a>
+      <a href={withBase('/history/roam')}>进入游子模式占位 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

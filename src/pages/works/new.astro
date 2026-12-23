@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <BaseLayout title="技术实验说明">
@@ -27,6 +28,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li><b>怎么用：</b>写清最简单的使用方式，不要求提供技术细节。</li>
     </ol>
     <p class="simple-note">当前页面仅展示归档说明，不提供真实提交功能。所有展示案例均为示例数据。</p>
-    <a class="button button-primary" href="/works">返回技术实验 <span aria-hidden="true">→</span></a>
+    <a class="button button-primary" href={withBase('/works')}>返回技术实验 <span aria-hidden="true">→</span></a>
   </section>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import type { Work } from '../data/site';
+import { withBase } from '../lib/url';
 
 interface Props {
   work: Work;
@@ -9,7 +10,7 @@ const { work } = Astro.props;
 ---
 
 <article class="work-card" data-category={work.category}>
-  <a class="work-card-link" href={`/works/${work.slug}`} aria-label={`看看这件小事：${work.title}`}>
+  <a class="work-card-link" href={withBase(`/works/${work.slug}`)} aria-label={`看看这件小事：${work.title}`}>
     <div class:list={['work-cover', work.cover]}>
       <span class="cover-index">{work.symbol}</span>
       <span class="cover-orbit" aria-hidden="true"></span>
