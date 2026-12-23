@@ -6,24 +6,24 @@ import { works } from '../../data/site';
 const filters = ['全部', '社区工具', '地方记忆', '邻里连接', '家庭记忆', '内容共创', '生活指南'];
 ---
 
-<BaseLayout title="作品">
+<BaseLayout title="技术实验">
   <section class="page-hero">
     <div class="shell page-hero-inner">
       <div>
-        <p class="eyebrow"><span></span> WORKS PLAZA</p>
-        <h1>作品广场</h1>
-        <p>看看瓜沥人最近做成了什么，也把有用的东西分享给身边的人。</p>
+        <p class="eyebrow"><span></span> TECH EXPERIMENTS ARCHIVE</p>
+        <h1>技术实验</h1>
+        <p>做成了什么（归档）。这里收着一些邻居试过的小工具、小路线和小观察，均为示例记录。</p>
       </div>
       <div class="page-stamp" aria-hidden="true">
-        <span>本期</span>
+        <span>示例数据</span>
         <strong>6</strong>
-        <small>件作品</small>
+        <small>件小事</small>
       </div>
     </div>
   </section>
 
   <section class="shell works-page">
-    <div class="filter-bar" aria-label="作品主题筛选">
+    <div class="filter-bar" aria-label="技术实验主题筛选">
       <span class="filter-label">按主题看看</span>
       <div class="filter-options">
         {filters.map((filter, index) => (

@@ -30,7 +30,7 @@ export type Work = {
 const demoAuthor = {
   name: '小满',
   initials: '满',
-  identity: '瓜沥居民 · 创造营成员',
+  identity: '瓜沥居民 · 社区共创参与者',
   bio: '喜欢观察身边的小问题，再用轻松、好用的方式把想法做出来。',
 };
 

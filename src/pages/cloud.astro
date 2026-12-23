@@ -1,0 +1,968 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = [
+  {
+    no: '01',
+    title: '在地云人',
+    subtitle: '住在这里，也愿意从线上多认识一次',
+    text: '如果你住在瓜沥，可以先去记忆里找一条熟悉的路，再去点子池看看有没有想一起试的小事。',
+    links: [
+      { href: '/history', label: '去看地方记忆' },
+      { href: '/plant', label: '去点子池找搭子' },
+    ],
+  },
+  {
+    no: '02',
+    title: '离乡云人',
+    subtitle: '人离开了，心还留着一条回来的路',
+    text: '如果你暂时不在瓜沥，可以从一条熟悉的声音或一段地方记忆开始，也可以留下你想补全的线索。',
+    links: [
+      { href: '/history', label: '进入记忆 · 游子模式占位' },
+      { href: '/history/contribute', label: '补充一段线索' },
+    ],
+  },
+  {
+    no: '03',
+    title: '缘来云人',
+    subtitle: '没有血缘地缘，也可以因为喜欢而靠近',
+    text: '如果你因为一次旅行、一门手艺或一个故事认识瓜沥，可以先从地方线索和技术实验慢慢逛起。',
+    links: [
+      { href: '/history/contribute', label: '认领一条发现' },
+      { href: '/works', label: '看看技术实验' },
+    ],
+  },
+];
+
+const agreements = [
+  '不消费、不猎奇：把地方和人当作真实生活，而不是打卡素材。',
+  '不越界：不追问他人不愿公开的住址、家庭和私人经历。',
+  '不功利：不借云瓜沥身份做商业导流、募资或利益交换。',
+  '不冒名：不以官方机构、地方组织或他人身份发布内容。',
+  '重授权、重隐私：照片、口述、家族资料和自然发现先确认能否公开。',
+];
+
+const sampleCards = [
+  {
+    id: 'GL-2026-7A3C',
+    type: '在地云人',
+    name: '阿沥',
+    coordinate: '瓜沥老街',
+    ability: '会拍老照片，也爱听老人讲从前',
+    bond: '每天经过老街，想把它慢慢记下来。',
+    manifesto: '我住在瓜沥，也愿意在这里认识新的邻居。',
+  },
+  {
+    id: 'GL-2026-2F8M',
+    type: '离乡云人',
+    name: '小满',
+    coordinate: '杭州 · 滨江',
+    ability: '能听懂萧山话，擅长整理旧档案',
+    bond: '从小在外婆家过暑假，还记得河边的风。',
+    manifesto: '我离开了瓜沥，但和这里的联系没有断。',
+  },
+  {
+    id: 'GL-2026-9K1Q',
+    type: '缘来云人',
+    name: '木木',
+    coordinate: '上海 · 杨浦',
+    ability: '会把口述整理成清楚的时间线',
+    bond: '因为一次老街散步，开始好奇这里的手艺。',
+    manifesto: '我与瓜沥没有既定关系，却愿意从一段故事开始认识它。',
+  },
+];
+---
+
+<BaseLayout title="云瓜沥" description="身在瓜沥，或心在瓜沥。">
+  <section class="page-hero cloud-hero">
+    <div class="shell page-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> CLOUD GUALI</p>
+        <h1>云瓜沥</h1>
+        <p>身在瓜沥，或心在瓜沥。</p>
+      </div>
+      <div class="page-stamp cloud-stamp" aria-hidden="true">
+        <span>数字联结</span>
+        <strong>云</strong>
+        <small>不是户籍</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell cloud-declaration-wrap">
+    <aside class="cloud-declaration">
+      <strong>非官方声明</strong>
+      <p>云瓜沥是学生非官方社区共创实验，不代表政府或村社；不接投诉信访，不建群，不做交易担保与私人短租。</p>
+    </aside>
+  </section>
+
+  <section class="shell cloud-definition">
+    <p class="eyebrow">这里说的“云”</p>
+    <h2>“云”不是人不在瓜沥，<br />而是通过数字空间建立联结。</h2>
+    <div class="definition-grid">
+      <p><strong>云籍卡是纪念卡，不是户籍。</strong>它不改变任何身份认定，也不用于分配资源或判断谁更“属于”瓜沥。</p>
+      <p><strong>云瓜沥人不按户籍、按缘分。</strong>住在瓜沥的、离开瓜沥的、和瓜沥有故事的，都可以成为云瓜沥人。</p>
+    </div>
+  </section>
+
+  <section class="shell cloud-generator-section" aria-labelledby="generator-title">
+    <div class="cloud-section-heading">
+      <div>
+        <p class="eyebrow">云籍卡 · 示例生成器</p>
+        <h2 id="generator-title">写一张只属于当前页面的纪念卡</h2>
+      </div>
+      <p>请只填写愿意公开展示的信息。这里不建群、不匹配搭子，也不把你分成某种固定身份。</p>
+    </div>
+
+    <div class="cloud-generator-layout">
+      <form class="cloud-generator" id="cloud-card-generator" autocomplete="off">
+        <label>
+          <span>昵称 <b>必填</b></span>
+          <input id="cloud-nickname" type="text" maxlength="20" required placeholder="如：阿沥" />
+        </label>
+
+        <label>
+          <span>当前坐标</span>
+          <input id="cloud-coordinate" type="text" maxlength="30" placeholder="填到村/社区即可，如“瓜沥老街”，不用门牌" />
+        </label>
+
+        <label>
+          <span>超能力</span>
+          <input id="cloud-ability" type="text" maxlength="40" placeholder="如：会拍老照片 / 能听懂萧山话 / 擅长整理旧档案" />
+        </label>
+
+        <label class="full-field">
+          <span>你和瓜沥的缘分</span>
+          <textarea id="cloud-bond" rows="3" maxlength="120" placeholder="写一个愿意公开的小故事或一段联系"></textarea>
+        </label>
+
+        <label class="full-field">
+          <span>自选云人类型 <em>不强制，不自动判定</em></span>
+          <select id="cloud-type">
+            <option value="">暂不选择</option>
+            <option value="在地云人">在地云人</option>
+            <option value="离乡云人">离乡云人</option>
+            <option value="缘来云人">缘来云人</option>
+          </select>
+        </label>
+
+        <div class="cloud-form-action full-field">
+          <button class="button button-primary" type="submit">生成云籍示例卡 <span aria-hidden="true">↗</span></button>
+          <p>不填门牌、证件号、电话等敏感信息。数据不发服务器、不写入存储、刷新即消失。</p>
+        </div>
+      </form>
+
+      <div class="generated-card-wrap">
+        <p class="eyebrow">当前页生成结果</p>
+        <div class="cloud-card generated-placeholder" id="cloud-card-empty">
+          <span class="cloud-card-type">等待填写</span>
+          <div class="cloud-card-mark" aria-hidden="true">云</div>
+          <h3>你的示例纪念卡</h3>
+          <p>填写昵称后，点击“生成云籍示例卡”。</p>
+        </div>
+
+        <article class="cloud-card generated-card" id="cloud-card-result" hidden aria-live="polite">
+          <div class="cloud-card-stamps">
+            <span>示例数据 · 示例生成</span>
+            <span id="cloud-card-type">云瓜沥人</span>
+          </div>
+          <p class="cloud-card-id" id="cloud-card-id">GL-2026-XXXX</p>
+          <div class="cloud-card-mark" aria-hidden="true">云</div>
+          <h3 id="cloud-card-name">昵称</h3>
+          <dl>
+            <div><dt>当前坐标</dt><dd id="cloud-card-coordinate">未填写</dd></div>
+            <div><dt>超能力</dt><dd id="cloud-card-ability">未填写</dd></div>
+            <div><dt>瓜沥缘分</dt><dd id="cloud-card-bond">未填写</dd></div>
+            <div><dt>生成日期</dt><dd id="cloud-card-date">—</dd></div>
+          </dl>
+          <p class="cloud-card-manifesto" id="cloud-card-manifesto">—</p>
+          <small>纪念卡不是官方身份证或户籍凭证</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell cloud-samples" id="sample-cards" aria-labelledby="sample-title">
+    <div class="cloud-section-heading">
+      <div>
+        <p class="eyebrow">三类云人 · 示例数据</p>
+        <h2 id="sample-title">三种靠近瓜沥的方式</h2>
+      </div>
+      <p>类型只是方便介绍自己，不是身份等级，也不是系统对你的判断。</p>
+    </div>
+
+    <div class="sample-cloud-grid">
+      {sampleCards.map((card) => (
+        <article class="cloud-card sample-cloud-card">
+          <div class="cloud-card-stamps">
+            <span>示例数据 · 示例生成</span>
+            <span>{card.type}</span>
+          </div>
+          <p class="cloud-card-id">{card.id}</p>
+          <div class="cloud-card-mark" aria-hidden="true">云</div>
+          <h3>{card.name}</h3>
+          <dl>
+            <div><dt>当前坐标</dt><dd>{card.coordinate}</dd></div>
+            <div><dt>超能力</dt><dd>{card.ability}</dd></div>
+            <div><dt>瓜沥缘分</dt><dd>{card.bond}</dd></div>
+          </dl>
+          <p class="cloud-card-manifesto">{card.manifesto}</p>
+          <small>示例数据 · 纪念卡不是官方身份证或户籍凭证</small>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="cloud-guide-section">
+    <div class="shell">
+      <div class="cloud-section-heading light">
+        <div>
+          <p class="eyebrow">三条轻导览</p>
+          <h2>不用完成任务，选一条想走的路就好</h2>
+        </div>
+        <p>这些只是邀请，不是签到、任务或身份验证。</p>
+      </div>
+      <div class="cloud-guide-grid">
+        {guides.map((guide) => (
+          <article class="cloud-guide-card">
+            <span>{guide.no}</span>
+            <h3>{guide.title}</h3>
+            <strong>{guide.subtitle}</strong>
+            <p>{guide.text}</p>
+            <div>
+              {guide.links.map((link) => <a href={link.href}>{link.label} <b aria-hidden="true">→</b></a>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="shell cloud-participation">
+    <div class="cloud-section-heading">
+      <div>
+        <p class="eyebrow">轻参与区</p>
+        <h2>不建群、不打卡，只做少量真实积累</h2>
+      </div>
+      <p>所有进度数字均为演示数据；这里没有实时人数、站内表单或互动排行。</p>
+    </div>
+
+    <div class="participation-grid">
+      <article class="participation-card theme-call">
+        <p class="eyebrow">本期征集 · 示例数据</p>
+        <h3>瓜沥老店</h3>
+        <p>讲述一家你记得的老店：一张公开授权照片，加三句话说明它卖什么、在哪里、为什么记得它。</p>
+        <p class="privacy-note">照片须由本人拍摄或已获授权；门牌、顾客正脸、家族隐私请先遮挡或取得同意。</p>
+        <a href="mailto:hello@lilizaimu.example?subject=瓜沥老店征集">通过邮箱投稿 <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="participation-card archive-progress">
+        <p class="eyebrow">档案进展 · 演示数据</p>
+        <h3>不是排行榜，只是整理进度</h3>
+        <div class="progress-numbers">
+          <div><strong>12</strong><span>新增</span></div>
+          <div><strong>8</strong><span>已确认</span></div>
+          <div><strong>4</strong><span>待核实</span></div>
+        </div>
+        <p class="demo-disclaimer">演示数据：不代表真实收稿量、审核结果或实时进度。</p>
+        <a href="/history/contribute">了解如何认领投稿或补充线索 <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell cloud-agreement-section">
+    <div class="cloud-section-heading">
+      <div>
+        <p class="eyebrow">云瓜沥公约</p>
+        <h2>靠近之前，先守住五条边界</h2>
+      </div>
+    </div>
+    <ol class="agreement-list">
+      {agreements.map((item, index) => (
+        <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shell space-guide">
+    <div>
+      <p class="eyebrow">数字游民公共空间指南 · 占位</p>
+      <h2>公共图书馆、咖啡馆与公共空间</h2>
+      <p>后续仅整理适合安静阅读、短暂停留和公共交流的公共图书馆、咖啡馆、文化礼堂及公共空间信息。</p>
+    </div>
+    <span>不提供私人短租、住宿撮合或交易担保</span>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#cloud-card-generator');
+  const emptyCard = document.querySelector<HTMLElement>('#cloud-card-empty');
+  const resultCard = document.querySelector<HTMLElement>('#cloud-card-result');
+
+  const setText = (id: string, value: string) => {
+    const element = document.querySelector<HTMLElement>(`#${id}`);
+    if (element) element.textContent = value;
+  };
+
+  const getRandomCode = () => {
+    const characters = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    return Array.from({ length: 4 }, () => {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      return characters[randomIndex];
+    }).join('');
+  };
+
+  const getManifesto = (type: string) => {
+    if (type === '在地云人') return '我住在瓜沥，也愿意在这里认识新的邻居。';
+    if (type === '离乡云人') return '我离开了瓜沥，但和这里的联系没有断。';
+    if (type === '缘来云人') return '我与瓜沥没有既定关系，却愿意从一段故事开始认识它。';
+    return '我因为缘分来到这里，也愿意认真听一段瓜沥故事。';
+  };
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const nickname =
+      document.querySelector<HTMLInputElement>('#cloud-nickname')?.value.trim() ?? '';
+    if (!nickname) return;
+
+    const coordinate =
+      document.querySelector<HTMLInputElement>('#cloud-coordinate')?.value.trim() || '未填写';
+    const ability =
+      document.querySelector<HTMLInputElement>('#cloud-ability')?.value.trim() || '未填写';
+    const bond =
+      document.querySelector<HTMLTextAreaElement>('#cloud-bond')?.value.trim() || '未填写';
+    const type =
+      document.querySelector<HTMLSelectElement>('#cloud-type')?.value || '未分类';
+
+    setText('cloud-card-type', type);
+    setText('cloud-card-id', `GL-2026-${getRandomCode()}`);
+    setText('cloud-card-name', nickname);
+    setText('cloud-card-coordinate', coordinate);
+    setText('cloud-card-ability', ability);
+    setText('cloud-card-bond', bond);
+    setText('cloud-card-date', new Intl.DateTimeFormat('zh-CN').format(new Date()));
+    setText('cloud-card-manifesto', getManifesto(type));
+
+    if (emptyCard) emptyCard.hidden = true;
+    if (resultCard) resultCard.hidden = false;
+  });
+</script>
+
+<style>
+  .cloud-stamp {
+    background: #a9ccb8;
+  }
+
+  .cloud-declaration-wrap {
+    margin-top: 24px;
+  }
+
+  .cloud-declaration {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 18px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .cloud-declaration strong {
+    padding: 4px 10px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cloud-declaration p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .cloud-definition {
+    padding-block: 82px 68px;
+    text-align: left;
+  }
+
+  .cloud-definition h2 {
+    max-width: 940px;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1.25;
+  }
+
+  .definition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 38px;
+  }
+
+  .definition-grid p {
+    margin: 0;
+    padding: 22px;
+    color: var(--ink-soft);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+
+  .definition-grid strong {
+    color: var(--ink);
+  }
+
+  .cloud-generator-section,
+  .cloud-samples,
+  .cloud-participation,
+  .cloud-agreement-section {
+    padding-block: 78px;
+  }
+
+  .cloud-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .cloud-section-heading h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.25;
+  }
+
+  .cloud-section-heading > p {
+    max-width: 360px;
+    margin: 0 0 4px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    text-align: left;
+  }
+
+  .cloud-section-heading.light h2 {
+    color: var(--cream);
+  }
+
+  .cloud-section-heading.light > p {
+    color: rgba(255, 250, 240, 0.66);
+  }
+
+  .cloud-generator-section {
+    padding-top: 40px;
+  }
+
+  .cloud-generator-layout {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .cloud-generator {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 28px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--ink);
+  }
+
+  .cloud-generator label {
+    display: grid;
+    gap: 7px;
+  }
+
+  .cloud-generator label > span {
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .cloud-generator label b,
+  .cloud-generator label em {
+    margin-left: 5px;
+    color: var(--coral);
+    font-size: 0.61rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .cloud-generator input,
+  .cloud-generator textarea,
+  .cloud-generator select {
+    width: 100%;
+    padding: 11px 12px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.82rem;
+  }
+
+  .cloud-generator textarea {
+    resize: vertical;
+  }
+
+  .cloud-generator input:focus,
+  .cloud-generator textarea:focus,
+  .cloud-generator select:focus {
+    outline: 2px solid rgba(230, 107, 79, 0.3);
+    outline-offset: 2px;
+    border-color: var(--coral);
+  }
+
+  .full-field {
+    grid-column: 1 / -1;
+  }
+
+  .cloud-form-action {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 4px;
+  }
+
+  .cloud-form-action .button {
+    flex: none;
+    cursor: pointer;
+  }
+
+  .cloud-form-action p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.67rem;
+    line-height: 1.65;
+  }
+
+  .generated-card-wrap {
+    min-width: 0;
+  }
+
+  .cloud-card {
+    position: relative;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    overflow: hidden;
+    color: var(--cream);
+    text-align: left;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 10px 11px 0 var(--coral);
+  }
+
+  .cloud-card::before {
+    position: absolute;
+    inset: 10px;
+    content: '';
+    border: 1px solid rgba(255, 250, 240, 0.26);
+    pointer-events: none;
+  }
+
+  .cloud-card-stamps {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cloud-card-stamps span,
+  .cloud-card-type {
+    padding: 3px 8px;
+    color: var(--ink);
+    background: var(--yellow);
+    border-radius: 999px;
+    font-size: 0.61rem;
+    font-weight: 700;
+  }
+
+  .cloud-card-stamps span:last-child {
+    color: var(--cream);
+    background: rgba(255, 250, 240, 0.15);
+  }
+
+  .cloud-card-id {
+    position: relative;
+    z-index: 1;
+    margin: 13px 0 0;
+    color: rgba(255, 250, 240, 0.58);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .cloud-card-mark {
+    position: absolute;
+    top: 54px;
+    right: 33px;
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: var(--yellow);
+    border-radius: 50%;
+    font-family: var(--display);
+    font-size: 3.4rem;
+    font-weight: 900;
+    transform: rotate(7deg);
+  }
+
+  .cloud-card h3 {
+    position: relative;
+    z-index: 1;
+    max-width: 230px;
+    margin: 65px 0 21px;
+    font-family: var(--display);
+    font-size: 2.1rem;
+    line-height: 1.25;
+  }
+
+  .cloud-card dl {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 9px;
+    margin: 0;
+  }
+
+  .cloud-card dl div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+  }
+
+  .cloud-card dt {
+    color: rgba(255, 250, 240, 0.52);
+    font-size: 0.65rem;
+  }
+
+  .cloud-card dd {
+    margin: 0;
+    font-size: 0.76rem;
+  }
+
+  .cloud-card-manifesto {
+    position: relative;
+    z-index: 1;
+    margin: 18px 0 0;
+    padding: 12px 0 0 13px;
+    border-top: 1px solid rgba(255, 250, 240, 0.22);
+    border-left: 3px solid var(--yellow);
+    font-family: var(--display);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .cloud-card > small {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 22px;
+    color: rgba(255, 250, 240, 0.5);
+    font-size: 0.6rem;
+  }
+
+  .generated-placeholder {
+    justify-content: center;
+    background: #5d7f75;
+    box-shadow: 10px 11px 0 var(--yellow);
+  }
+
+  .generated-placeholder h3 {
+    margin-top: 30px;
+  }
+
+  .generated-placeholder p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255, 250, 240, 0.7);
+  }
+
+  .sample-cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .sample-cloud-card {
+    min-height: 540px;
+  }
+
+  .sample-cloud-card:nth-child(2) {
+    background: #315f59;
+    box-shadow: 10px 11px 0 var(--sky);
+  }
+
+  .sample-cloud-card:nth-child(3) {
+    background: #8b563f;
+    box-shadow: 10px 11px 0 var(--yellow);
+  }
+
+  .cloud-guide-section {
+    padding-block: 86px;
+    color: var(--cream);
+    background: var(--ink);
+  }
+
+  .cloud-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .cloud-guide-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    color: var(--cream);
+    background: rgba(255, 250, 240, 0.07);
+    border: 1px solid rgba(255, 250, 240, 0.23);
+  }
+
+  .cloud-guide-card > span {
+    color: var(--yellow);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .cloud-guide-card h3 {
+    margin: 33px 0 5px;
+    font-family: var(--display);
+    font-size: 1.65rem;
+  }
+
+  .cloud-guide-card > strong {
+    color: var(--yellow);
+    font-size: 0.77rem;
+  }
+
+  .cloud-guide-card > p {
+    min-height: 86px;
+    margin: 14px 0 24px;
+    color: rgba(255, 250, 240, 0.68);
+    font-size: 0.8rem;
+  }
+
+  .cloud-guide-card > div {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .cloud-guide-card a {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 250, 240, 0.2);
+    font-size: 0.73rem;
+    font-weight: 700;
+  }
+
+  .participation-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 22px;
+  }
+
+  .participation-card {
+    padding: 28px;
+    text-align: left;
+    border: 1px solid var(--ink);
+  }
+
+  .theme-call {
+    background: #efbd58;
+  }
+
+  .archive-progress {
+    background: var(--cream);
+  }
+
+  .participation-card h3 {
+    margin: 0 0 13px;
+    font-family: var(--display);
+    font-size: 1.8rem;
+  }
+
+  .participation-card > p {
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+  }
+
+  .participation-card .privacy-note,
+  .participation-card .demo-disclaimer {
+    padding-left: 11px;
+    border-left: 2px solid var(--ink);
+    font-size: 0.7rem;
+  }
+
+  .participation-card > a {
+    display: inline-flex;
+    gap: 28px;
+    margin-top: 10px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .progress-numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .progress-numbers div {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .progress-numbers strong {
+    font-family: var(--display);
+    font-size: 1.9rem;
+  }
+
+  .progress-numbers span {
+    color: var(--ink-soft);
+    font-size: 0.7rem;
+  }
+
+  .agreement-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .agreement-list li {
+    min-height: 190px;
+    padding: 19px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .agreement-list span {
+    color: var(--coral);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .agreement-list p {
+    margin: 38px 0 0;
+    font-family: var(--display);
+    font-size: 0.87rem;
+    line-height: 1.7;
+  }
+
+  .space-guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 86px;
+    padding: 28px 32px;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .space-guide h2 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-size: 1.6rem;
+  }
+
+  .space-guide p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  .space-guide > span {
+    flex: none;
+    max-width: 250px;
+    color: var(--coral);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .cloud-generator-layout,
+    .participation-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sample-cloud-grid,
+    .cloud-guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .agreement-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cloud-declaration,
+    .definition-grid,
+    .cloud-generator {
+      grid-template-columns: 1fr;
+    }
+
+    .cloud-declaration {
+      gap: 10px;
+    }
+
+    .cloud-section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .cloud-generator {
+      padding: 21px;
+    }
+
+    .cloud-form-action {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .agreement-list {
+      grid-template-columns: 1fr;
+    }
+
+    .space-guide {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 60px;
+      padding: 23px;
+    }
+  }
+</style>

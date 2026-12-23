@@ -709,6 +709,14 @@ svg {
   border-bottom: 1px solid var(--line);
 }
 
+.showcase-meta {
+  margin: 0 0 4px;
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
 .work-card h3 {
   margin: 0;
   font-family: var(--display);
@@ -728,6 +736,25 @@ svg {
   border-radius: 999px;
   font-size: 0.65rem;
   white-space: nowrap;
+}
+
+.work-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.work-card-cta b {
+  font-size: 1rem;
+  transition: transform 180ms ease;
+}
+
+.work-card-link:hover .work-card-cta b {
+  transform: translate(3px, -3px);
 }
 
 .voice-section {
@@ -1276,6 +1303,21 @@ svg {
   padding: 42px;
   color: var(--cream);
   background: var(--ink);
+}
+
+.try-section.link-record {
+  color: var(--ink);
+  text-align: left;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.try-section.link-record .eyebrow {
+  color: var(--coral);
+}
+
+.try-section.link-record > div:first-child > p:last-child {
+  color: var(--ink-soft);
 }
 
 .try-section .eyebrow {
@@ -2105,6 +2147,16 @@ svg {
     min-height: 260px;
   }
 
+  .work-card-meta {
+    min-height: 74px;
+  }
+
+  .local-badge {
+    max-width: 125px;
+    white-space: normal;
+    text-align: center;
+  }
+
   .voice-section {
     padding-block: 68px 74px;
   }
@@ -2126,6 +2178,16 @@ svg {
 
   .callout-action {
     grid-column: auto;
+  }
+
+  .plant-declaration {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .plant-actions {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .footer-inner {

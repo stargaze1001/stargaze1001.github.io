@@ -9,7 +9,7 @@ const { work } = Astro.props;
 ---
 
 <article class="work-card" data-category={work.category}>
-  <a class="work-card-link" href={`/works/${work.slug}`} aria-label={`查看作品：${work.title}`}>
+  <a class="work-card-link" href={`/works/${work.slug}`} aria-label={`看看这件小事：${work.title}`}>
     <div class:list={['work-cover', work.cover]}>
       <span class="cover-index">{work.symbol}</span>
       <span class="cover-orbit" aria-hidden="true"></span>
@@ -19,8 +19,9 @@ const { work } = Astro.props;
     <div class="work-card-body">
       <div class="work-card-meta">
         <h3>{work.title}</h3>
-        <span class="local-badge">🏠 本地创造</span>
+        <span class="local-badge">示例数据 · 🏠 本地尝试</span>
       </div>
+      <span class="work-card-cta">看看这件小事 <b aria-hidden="true">↗</b></span>
     </div>
   </a>
 </article>
