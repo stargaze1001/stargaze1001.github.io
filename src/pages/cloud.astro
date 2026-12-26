@@ -1,6 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/url';
+import { historyEntries } from '../data/history';
+
+const openHistoryEntries = historyEntries
+  .filter(
+    (entry) =>
+      entry.action === '待认领' ||
+      entry.progress === '待拍照' ||
+      entry.progress === '待采访',
+  )
+  .map((entry) => ({
+    ...entry,
+    pendingLabel:
+      entry.action === '待认领'
+        ? '待认领'
+        : entry.progress === '待拍照'
+          ? '待拍照'
+          : '待采访',
+  }));
 
 const guides = [
   {
@@ -29,7 +47,7 @@ const guides = [
     subtitle: '没有血缘地缘，也可以因为喜欢而靠近',
     text: '如果你因为一次旅行、一门手艺或一个故事认识瓜沥，可以先从地方线索和点子池慢慢逛起。',
     links: [
-      { href: '/history/contribute', label: '认领一条发现' },
+      { href: '/history/contribute', label: '查看补充线索说明' },
       { href: '/plant', label: '看看点子池' },
     ],
   },
@@ -47,7 +65,7 @@ const sampleCards = [
   {
     id: 'GL-2026-7A3C',
     type: '在地云人',
-    name: '阿沥',
+    name: '在地设想角色 · A',
     coordinate: '瓜沥老街',
     ability: '会拍老照片，也爱听老人讲从前',
     bond: '每天经过老街，想把它慢慢记下来。',
@@ -56,7 +74,7 @@ const sampleCards = [
   {
     id: 'GL-2026-2F8M',
     type: '离乡云人',
-    name: '小满',
+    name: '离乡设想角色 · B',
     coordinate: '杭州 · 滨江',
     ability: '能听懂萧山话，擅长整理旧档案',
     bond: '从小在外婆家过暑假，还记得河边的风。',
@@ -65,7 +83,7 @@ const sampleCards = [
   {
     id: 'GL-2026-9K1Q',
     type: '缘来云人',
-    name: '木木',
+    name: '缘来设想角色 · C',
     coordinate: '上海 · 杨浦',
     ability: '会把口述整理成清楚的时间线',
     bond: '因为一次老街散步，开始好奇这里的手艺。',
@@ -186,8 +204,8 @@ const sampleCards = [
   <section class="shell cloud-samples" id="sample-cards" aria-labelledby="sample-title">
     <div class="cloud-section-heading">
       <div>
-        <p class="eyebrow">三类云人 · 示例数据</p>
-        <h2 id="sample-title">三种靠近瓜沥的方式</h2>
+        <p class="eyebrow">三类设想角色 · 示例</p>
+        <h2 id="sample-title">三种靠近瓜沥的设想方式</h2>
       </div>
       <p>类型只是方便介绍自己，不是身份等级，也不是系统对你的判断。</p>
     </div>
@@ -196,7 +214,7 @@ const sampleCards = [
       {sampleCards.map((card) => (
         <article class="cloud-card sample-cloud-card">
           <div class="cloud-card-stamps">
-            <span>示例数据 · 示例生成</span>
+            <span>设想角色·示例</span>
             <span>{card.type}</span>
           </div>
           <p class="cloud-card-id">{card.id}</p>
@@ -208,7 +226,7 @@ const sampleCards = [
             <div><dt>瓜沥缘分</dt><dd>{card.bond}</dd></div>
           </dl>
           <p class="cloud-card-manifesto">{card.manifesto}</p>
-          <small>示例数据 · 纪念卡不是官方身份证或户籍凭证</small>
+          <small>设想角色·示例｜纪念卡不是官方身份证或户籍凭证</small>
         </article>
       ))}
     </div>
@@ -239,34 +257,66 @@ const sampleCards = [
     </div>
   </section>
 
+  <section class="shell cloud-open-history" aria-labelledby="open-history-title">
+    <div class="cloud-section-heading">
+      <div>
+        <p class="eyebrow">来自地方档案 · 静态引用</p>
+        <h2 id="open-history-title">待认领线索</h2>
+      </div>
+      <p>以下条目直接读取地方档案中待认领、待采访或待拍照的记录，不另编人物，也不代表已经有人认领。</p>
+    </div>
+
+    {openHistoryEntries.length > 0 ? (
+      <div class="open-history-grid">
+        {openHistoryEntries.map((entry) => (
+          <a class="open-history-item" href={withBase(`/history/memories/${entry.id}`)}>
+            <span><b>{entry.code}</b><i>{entry.pendingLabel}</i></span>
+            <h3>{entry.title}</h3>
+            <p>{entry.location} · {entry.era}</p>
+            <strong>打开档案 <b aria-hidden="true">→</b></strong>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="open-history-empty">地方档案中暂时没有可列出的待认领线索。</p>
+    )}
+  </section>
+
   <section class="shell cloud-participation">
     <div class="cloud-section-heading">
       <div>
-        <p class="eyebrow">轻参与区</p>
-        <h2>不建群、不打卡，只做少量真实积累</h2>
+        <p class="eyebrow">参与清单</p>
+        <h2>两件可以现在了解的小事</h2>
       </div>
-      <p>所有进度数字均为演示数据；这里没有在线人数看板、站内表单或互动排行。</p>
+      <p>不做地图、不建群、不展示真人参与墙，也不设置站内投稿表单。</p>
     </div>
 
-    <div class="participation-grid">
-      <article class="participation-card theme-call">
-        <p class="eyebrow">本期征集 · 示例数据</p>
-        <h3>瓜沥老店</h3>
-        <p>讲述一家你记得的老店：一张公开授权照片，加三句话说明它卖什么、在哪里、为什么记得它。</p>
-        <p class="privacy-note">照片须由本人拍摄或已获授权；门牌、顾客正脸、家族隐私请先遮挡或取得同意。</p>
-        <a href="mailto:hello@lilizaimu.example?subject=瓜沥老店征集">以邮箱投稿 <span aria-hidden="true">↗</span></a>
+    <div class="participation-list">
+      <article class="participation-row remote-list">
+        <span>01</span>
+        <div>
+          <h3>远方可以做的几件小事</h3>
+          <p>不在瓜沥，也可以远程整理口述、核对地名年代、给老照片写注、设计说明卡、帮核出处。</p>
+          <ul>
+            <li>远程整理口述</li>
+            <li>核对地名年代</li>
+            <li>给老照片写注</li>
+            <li>设计说明卡</li>
+            <li>帮核出处</li>
+          </ul>
+        </div>
       </article>
 
-      <article class="participation-card archive-progress">
-        <p class="eyebrow">档案进展 · 演示数据</p>
-        <h3>不是排行榜，只是整理进度</h3>
-        <div class="progress-numbers">
-          <div><strong>12</strong><span>新增</span></div>
-          <div><strong>8</strong><span>已确认</span></div>
-          <div><strong>4</strong><span>待核实</span></div>
+      <article class="participation-row submit-list">
+        <span>02</span>
+        <div>
+          <h3>投稿 / 补充说明</h3>
+          <p>投稿和补充线索走邮箱，站内不做表单。请只发送愿意公开的内容，并说明来源、授权范围与需要匿名的信息。</p>
+          <div class="participation-links">
+            <a href="mailto:hello@lilizaimu.example?subject=云瓜沥投稿与补充线索">以邮箱投稿 <span aria-hidden="true">↗</span></a>
+            <a href={withBase('/history/contribute')}>查看补充说明 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <p class="demo-disclaimer">演示数据：不代表真实收稿量、核实结论或实时进度。</p>
-        <a href={withBase('/history/contribute')}>了解如何认领投稿或补充线索 <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
@@ -421,6 +471,7 @@ const sampleCards = [
 
   .cloud-generator-section,
   .cloud-samples,
+  .cloud-open-history,
   .cloud-participation,
   .cloud-agreement-section {
     padding-block: 78px;
@@ -774,77 +825,154 @@ const sampleCards = [
     font-weight: 700;
   }
 
-  .participation-grid {
+  .open-history-grid {
     display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
   }
 
-  .participation-card {
-    padding: 28px;
+  .open-history-item {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 19px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .open-history-item:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+
+  .open-history-item > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .open-history-item > span b {
+    font-size: 0.61rem;
+    letter-spacing: 0.08em;
+  }
+
+  .open-history-item > span i {
+    padding: 2px 7px;
+    color: var(--cream);
+    background: var(--coral);
+    border-radius: 999px;
+    font-size: 0.58rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .open-history-item h3 {
+    margin: 28px 0 7px;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .open-history-item p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.7rem;
+  }
+
+  .open-history-item > strong {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.69rem;
+  }
+
+  .open-history-empty {
+    margin: 0;
+    padding: 24px;
+    color: var(--ink-soft);
+    background: var(--cream);
+    border: 1px dashed var(--line);
+    font-size: 0.78rem;
+  }
+
+  .participation-list {
+    display: grid;
+    gap: 13px;
+  }
+
+  .participation-row {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    align-items: start;
+    gap: 22px;
+    padding: 24px 27px;
     text-align: left;
     border: 1px solid var(--ink);
   }
 
-  .theme-call {
+  .participation-row.remote-list {
     background: #efbd58;
   }
 
-  .archive-progress {
-    background: var(--cream);
+  .participation-row.submit-list {
+    background: #a9ccb8;
   }
 
-  .participation-card h3 {
-    margin: 0 0 13px;
-    font-family: var(--display);
-    font-size: 1.8rem;
-  }
-
-  .participation-card > p {
-    color: var(--ink-soft);
-    font-size: 0.84rem;
-  }
-
-  .participation-card .privacy-note,
-  .participation-card .demo-disclaimer {
-    padding-left: 11px;
-    border-left: 2px solid var(--ink);
-    font-size: 0.7rem;
-  }
-
-  .participation-card > a {
-    display: inline-flex;
-    gap: 28px;
-    margin-top: 10px;
-    padding-bottom: 3px;
-    border-bottom: 1px solid;
-    font-size: 0.76rem;
+  .participation-row > span {
+    padding-top: 4px;
+    font-size: 0.66rem;
     font-weight: 700;
+    letter-spacing: 0.1em;
   }
 
-  .progress-numbers {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 20px 0;
-  }
-
-  .progress-numbers div {
-    display: flex;
-    flex-direction: column;
-    padding: 15px 10px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-  }
-
-  .progress-numbers strong {
+  .participation-row h3 {
+    margin: 0 0 8px;
     font-family: var(--display);
-    font-size: 1.9rem;
+    font-size: 1.55rem;
   }
 
-  .progress-numbers span {
+  .participation-row p {
+    margin: 0;
     color: var(--ink-soft);
-    font-size: 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .remote-list ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .remote-list li {
+    padding: 4px 9px;
+    background: rgba(255, 250, 240, 0.42);
+    border: 1px solid rgba(23, 62, 53, 0.28);
+    border-radius: 999px;
+    font-size: 0.67rem;
+  }
+
+  .participation-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .participation-links a {
+    display: inline-flex;
+    gap: 18px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid;
+    font-size: 0.73rem;
+    font-weight: 700;
   }
 
   .agreement-list {
@@ -915,13 +1043,13 @@ const sampleCards = [
   }
 
   @media (max-width: 900px) {
-    .cloud-generator-layout,
-    .participation-grid {
+    .cloud-generator-layout {
       grid-template-columns: 1fr;
     }
 
     .sample-cloud-grid,
-    .cloud-guide-grid {
+    .cloud-guide-grid,
+    .open-history-grid {
       grid-template-columns: 1fr;
     }
 
@@ -953,6 +1081,15 @@ const sampleCards = [
     .cloud-form-action {
       align-items: flex-start;
       flex-direction: column;
+    }
+
+    .open-history-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .participation-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .agreement-list {
