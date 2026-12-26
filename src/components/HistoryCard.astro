@@ -28,9 +28,9 @@ const symbol = symbolByDimension[entry.dimension];
   data-location={entry.locationKey}
   data-dimension={entry.dimension}
 >
-  <a href={withBase(`/history/memories/${entry.id}`)} aria-label={`查看示例档案：${entry.title}`}>
+  <a href={withBase(`/history/memories/${entry.id}`)} aria-label={`查看档案：${entry.title}`}>
     <div class="history-card-art">
-      <span class="history-sample-badge">示例数据</span>
+      <span class="history-status-badge">{entry.action}</span>
       <strong aria-hidden="true">{symbol}</strong>
       <i aria-hidden="true"></i>
     </div>
@@ -39,15 +39,16 @@ const symbol = symbolByDimension[entry.dimension];
         <span>{entry.location}</span>
         <b>{entry.era}</b>
       </div>
-      <p class="history-card-type">{groupLabel} · {historyDimensionLabels[entry.dimension]}</p>
+      <p class="history-card-type">{entry.code} · {groupLabel} · {historyDimensionLabels[entry.dimension]}</p>
       <h3>{entry.title}</h3>
       <p>{entry.summary}</p>
+      <p class="history-card-people">人物 / 群体 · {entry.peopleGroup}</p>
       <div class="history-card-status">
+        <span>{entry.sourceType}</span>
         <span>{entry.credibility}</span>
-        <span>{entry.progress}</span>
-        <span>授权：{entry.permission}</span>
+        <span>授权：{entry.authStatus}</span>
       </div>
-      <footer>查看示例档案 <b aria-hidden="true">↗</b></footer>
+      <footer>查看档案 <b aria-hidden="true">↗</b></footer>
     </div>
   </a>
 </article>
@@ -124,7 +125,7 @@ const symbol = symbolByDimension[entry.dimension];
     border-radius: 50%;
   }
 
-  .history-sample-badge {
+  .history-status-badge {
     position: absolute;
     z-index: 2;
     top: 13px;
@@ -185,6 +186,13 @@ const symbol = symbolByDimension[entry.dimension];
     color: var(--ink-soft);
     font-size: 0.78rem;
     line-height: 1.72;
+  }
+
+  .history-card-people {
+    margin: 11px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.65rem;
+    line-height: 1.5;
   }
 
   .history-card-status {
