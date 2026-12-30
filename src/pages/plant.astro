@@ -1,78 +1,104 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/url';
+
+const statusNotes = [
+  {
+    key: 'seed',
+    label: '种子',
+    text: '想到一个小办法或模板，还没人试过。你可以直接拿去改。',
+  },
+  {
+    key: 'tried',
+    label: '试过',
+    text: '自己或几个人试过，成没成、坑在哪，留给后来人参考。',
+  },
+  {
+    key: 'done',
+    label: '结瓜',
+    text: '比较顺手、已整理成相对完整格式，直接照着做就行。',
+  },
+];
 
 const ideas = [
   {
     no: '01',
-    status: '找搭子',
-    statusKey: 'partner',
-    title: '老人手机课搭子',
-    description: '想约几位熟悉手机操作的邻居，一起帮长辈学会挂号、乘车和视频通话。',
-    author: '阿禾',
-    meta: '想约 2—3 位邻居 · 从周末下午开始',
-    symbol: '教',
+    status: '种子',
+    statusKey: 'seed',
+    exampleLabel: '示例·一张小卡片',
+    title: '老街老店三问卡',
+    description: '模板含店名、大概哪年开、最难忘的一句话、谁还记得；还没实地试，先做成小卡片模板。',
+    takeaway: '可直接抄成纸条或手机备忘录，路过老街时问两句。',
+    symbol: '问',
   },
   {
     no: '02',
-    status: '点子',
-    statusKey: 'idea',
-    title: '老街口述史采集',
-    description: '先从老街的小店和老住户聊起，把大家还记得的声音、招牌和生活细节留下来。',
-    author: '小北',
-    meta: '刚刚种下 · 想先听听大家记得什么',
-    symbol: '述',
+    status: '试过',
+    statusKey: 'tried',
+    exampleLabel: '示例·一次备份',
+    title: '用手机备份家里老照片',
+    description: '试了 10 张——先拍背面字迹，再拍正面；坑：反光、手指挡镜头、忘了问老人照片里是谁；已整理出命名顺序。',
+    takeaway: '照着顺序扫，少返工。',
+    symbol: '照',
   },
   {
     no: '03',
-    status: '做成过',
+    status: '结瓜',
     statusKey: 'done',
-    title: '周末旧物交换',
-    description: '上个月在社区公共空间试办过一次，让闲置书籍、玩具和小家电找到新主人。',
-    author: '芽芽',
-    meta: '已经试办一次 · 参与 12 人',
-    symbol: '换',
+    exampleLabel: '示例·一个小流程',
+    title: '10 分钟口述小采集流程',
+    description: '怎么开口、5 个不让人紧张的问题、授权一句话、回来怎么起档名（如 GL-H-xxx）。',
+    takeaway: '直接照着约一位长辈就能用。',
+    symbol: '述',
   },
 ];
 ---
 
-<BaseLayout title="点子池">
+<BaseLayout title="种瓜得瓜 · 自留地">
   <section class="page-hero">
     <div class="shell page-hero-inner">
       <div>
-        <p class="eyebrow"><span></span> COMMUNITY IDEAS</p>
-        <h1>种瓜得瓜</h1>
-        <p>种瓜得瓜：种下小点子，找搭子一起试试看。</p>
+        <p class="eyebrow"><span></span> GROW & KEEP</p>
+        <h1>种瓜得瓜 · 自留地</h1>
+        <p>好点子跟瓜一样，先种下去，慢慢浇水；不赶收成，也不考核产量。</p>
       </div>
       <div class="page-stamp plant-stamp" aria-hidden="true">
-        <span>示例数据</span>
+        <span>三张</span>
         <strong>3</strong>
-        <small>个点子</small>
+        <small>小办法</small>
       </div>
     </div>
   </section>
 
   <div class="shell plant-declaration-wrap">
     <aside class="plant-declaration">
-      <strong>共创声明</strong>
-      <p>本项目为学生社会实践与社区共创展示，不代表任何政府、村社或官方机构立场；不接收信访、投诉、举报及涉政策诉求。</p>
+      <strong>非官方说明</strong>
+      <p>本项目是学生社会实践与社区共创展示，不代表任何政府、村社或官方机构立场；不接收信访、投诉、举报及涉政策诉求。</p>
     </aside>
   </div>
 
   <section class="shell content-section">
     <div class="content-section-heading">
       <div>
-        <p class="eyebrow">示例数据 · 居民点子</p>
-        <h2>从小处开始，一起试试看</h2>
+        <p class="eyebrow">先认清三片叶子</p>
+        <h2>种子、试过、结瓜</h2>
       </div>
-      <p>不需要完整计划。把一个小想法说清楚，也许就能找到愿意一起试的人。</p>
+      <p>三种状态只说办法走到了哪一步，不分高低，也不催人接着做。</p>
+    </div>
+
+    <div class="plant-status-guide" aria-label="状态说明">
+      {statusNotes.map((note) => (
+        <article class:list={['plant-status-note', `status-${note.key}`]}>
+          <span>{note.label}</span>
+          <p>{note.text}</p>
+        </article>
+      ))}
     </div>
 
     <div class="proposal-grid" id="ideas">
       {ideas.map((idea) => (
         <article class:list={['proposal-card', `idea-${idea.statusKey}`]}>
           <div class="proposal-top">
-            <span>{idea.no} · 示例数据</span>
+            <span>{idea.no} · {idea.exampleLabel}</span>
             <span class="proposal-status">{idea.status}</span>
           </div>
           <div class="proposal-art" aria-hidden="true">
@@ -84,19 +110,107 @@ const ideas = [
             <p>{idea.description}</p>
           </div>
           <div class="proposal-footer">
-            <span class="mini-avatar" aria-hidden="true">{idea.author.slice(0, 1)}</span>
-            <div>
-              <b>{idea.author}</b>
-              <small>{idea.meta}</small>
+            <div class="proposal-example">
+              <b>{idea.exampleLabel}</b>
+              <small>这不是真人经历，只是拿来示范怎么用。</small>
             </div>
+            <p class="proposal-takeaway"><strong>拿走方式：</strong>{idea.takeaway}</p>
           </div>
         </article>
       ))}
     </div>
-
-    <div class="plant-actions">
-      <a class="button button-primary" href="#ideas">看看点子 <span aria-hidden="true">↓</span></a>
-      <a class="button" href={withBase('/community')}>我也想参与 <span aria-hidden="true">→</span></a>
-    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .plant-status-guide {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .plant-status-note {
+    padding: 17px 19px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .plant-status-note > span {
+    display: inline-block;
+    padding: 3px 9px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .plant-status-note p {
+    margin: 12px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.7;
+  }
+
+  .status-seed {
+    border-top: 4px solid #c7d4b7;
+  }
+
+  .status-tried {
+    border-top: 4px solid #e9876e;
+  }
+
+  .status-done {
+    border-top: 4px solid #efbd58;
+  }
+
+  .idea-seed .proposal-art {
+    background: #c7d4b7;
+  }
+
+  .idea-tried .proposal-art {
+    background: #e9876e;
+  }
+
+  .idea-done .proposal-art {
+    background: #efbd58;
+  }
+
+  .proposal-footer {
+    display: grid;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .proposal-example {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proposal-example small {
+    margin-top: 2px;
+    color: var(--ink-soft);
+    font-size: 0.61rem;
+  }
+
+  .proposal-takeaway {
+    margin: 0;
+    padding-top: 9px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-soft);
+    font-size: 0.69rem;
+    line-height: 1.6;
+  }
+
+  .proposal-takeaway strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .plant-status-guide {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

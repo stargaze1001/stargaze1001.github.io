@@ -2065,11 +2065,13 @@ svg {
   .main-nav {
     width: 100%;
     justify-content: space-between;
+    gap: 3px;
   }
 
   .main-nav a {
-    padding: 7px 13px;
-    font-size: 0.8rem;
+    padding: 7px 9px;
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
 
   .hero-grid {

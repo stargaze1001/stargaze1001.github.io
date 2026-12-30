@@ -9,12 +9,12 @@ import { withBase } from '../../lib/url';
       <div>
         <p class="eyebrow"><span></span> CLAIM & CONTRIBUTE</p>
         <h1>认领发现 / 一起考证 / 补充线索</h1>
-        <p>如果你认识某处地点、某位人物、某张老照片或某段口述，可以从一条具体线索开始，把来源、时间、地点和授权讲清楚。</p>
+        <p>如果你认识某处地点、某位人物、某张老照片或某段口述，可以写一封邮件，把来源、时间、地点和授权讲清楚。</p>
       </div>
       <div class="page-stamp history-stamp" aria-hidden="true">
         <span>无表单</span>
-        <strong>一起</strong>
-        <small>慢慢求证</small>
+        <strong>邮箱</strong>
+        <small>参与说明</small>
       </div>
     </div>
   </section>
@@ -22,14 +22,14 @@ import { withBase } from '../../lib/url';
   <section class="shell contribute-guide">
     <aside class="contribute-notice">
       <strong>说明</strong>
-      <p>本页仅为无表单说明占位。所有示例内容均为示例数据，不代表官方史志定论；不接收信访、投诉或涉政策诉求，也不设置官方审核账号或在线受理入口。</p>
+      <p>本页只说明邮箱参与方式，不设置站内表单。不需要成稿，一条线索就够；整理后署名或匿名均可，邮件主题写“档案编号+补充/纠错”。</p>
     </aside>
 
     <div class="contribute-grid">
       <article id="claim">
         <span>01 · CLAIM</span>
         <h2>认领发现</h2>
-        <p>如果你知道一处地点、古建、遗址、自然观察或人物线索从哪里来，可以认领它，并说明自己与该线索的关系。</p>
+        <p>如果你知道一处地点、古建、遗址、自然观察或人物线索从哪里来，可以说明自己与该线索的关系，再寄来已有依据。</p>
         <ul>
           <li>能确认的地点或人物范围</li>
           <li>信息来源和已有出处</li>
@@ -51,7 +51,7 @@ import { withBase } from '../../lib/url';
       <article id="clue">
         <span>03 · CLUE</span>
         <h2>补充线索</h2>
-        <p>一封信、一张旧照、一段方言称呼或一条自然观察，都可以帮助现有记录继续生长；隐私内容先征得授权。</p>
+        <p>一张旧照、一段方言称呼或一条自然观察，都可以帮助现有记录继续生长；隐私内容先征得授权。</p>
         <ul>
           <li>补充时间、地点或人物关系</li>
           <li>说明物件或照片的授权</li>
@@ -63,10 +63,13 @@ import { withBase } from '../../lib/url';
     <div class="contribute-correct" id="correct">
       <div>
         <p class="eyebrow">发现错误怎么办</p>
-        <h2>提供纠错，不急着抹掉上一版</h2>
-        <p>纠错时请保留原说法、提出新依据，并说明是否涉及隐私、授权撤回或版权问题。所有记录都应当能看出“谁补充、依据是什么、还有哪些待核实”。</p>
+        <h2>写明编号，注明补充或纠错</h2>
+        <p>邮件里请保留原说法、提出新依据，并说明是否涉及隐私、授权撤回或版权问题。记得多少写多少，不必先整理成完整文章。</p>
       </div>
-      <a class="button button-primary" href={withBase('/history')}>返回地方档案 <span aria-hidden="true">→</span></a>
+      <div class="contribute-actions">
+        <a class="button button-primary" href="mailto:hello@lilizaimu.example?subject=档案编号+补充/纠错">写信到邮箱 <span aria-hidden="true">↗</span></a>
+        <a class="button" href={withBase('/contact')}>查看可寄内容 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -184,6 +187,15 @@ import { withBase } from '../../lib/url';
     font-size: 0.78rem;
   }
 
+  .contribute-actions {
+    display: grid;
+    gap: 8px;
+  }
+
+  .contribute-actions .button {
+    min-width: 170px;
+  }
+
   @media (max-width: 900px) {
     .contribute-grid {
       grid-template-columns: 1fr;
@@ -196,6 +208,10 @@ import { withBase } from '../../lib/url';
     .contribute-correct {
       grid-template-columns: 1fr;
       justify-items: start;
+    }
+
+    .contribute-actions {
+      width: min(100%, 220px);
     }
   }
 

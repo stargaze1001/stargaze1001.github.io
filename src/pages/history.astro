@@ -9,18 +9,27 @@ import {
   historyGroups,
   locationFilters,
 } from '../data/history';
+
+const credibilityNotes = [
+  { label: '演示样例', text: '只用来说明整理方法，不代表真实采访或已核事实。' },
+  { label: '公开线索待核', text: '公开资料里提到过，但原文、版本与推断边界还要核对。' },
+  { label: '口述待考', text: '来自回忆或口头讲述，人物、年代、地点还需交叉确认。' },
+  { label: '文献支持', text: '已经找到公开文献或地方资料支持，仍需补上准确出处。' },
+  { label: '实地待拍', text: '可以到现场看看，但还缺现状照片、路线或可见细节。' },
+  { label: '待认领', text: '还没有人接着整理，认识这条线索的人可以补一点。' },
+];
 ---
 
 <BaseLayout title="地方记忆与自然人文发现档案">
   <section class="page-hero history-hero">
     <div class="shell page-hero-inner">
       <div>
-        <p class="eyebrow"><span></span> LOCAL ARCHIVE · 示例数据</p>
+        <p class="eyebrow"><span></span> LOCAL ARCHIVE</p>
         <h1>瓜沥地方记忆与自然人文发现档案</h1>
-        <p>从个人口述、家族物件到地方古建与山林观察，把散落的线索整理成可以继续补充的长期档案。</p>
+        <p>有些来路藏在老人嘴里，有些线索还在桥边、山脚等着被看见——先收进来，再一起慢慢认清楚。</p>
       </div>
       <div class="page-stamp history-stamp" aria-hidden="true">
-        <span>示例数据</span>
+        <span>已收录</span>
         <strong>{historyEntries.length}</strong>
         <small>条线索</small>
       </div>
@@ -50,7 +59,7 @@ import {
           <a class:list={['history-portal-card', `portal-${group.key}`]} href={`#collection-${group.key}`}>
             <span class="portal-no">0{index + 1}</span>
             <div>
-              <p>示例数据 · {count} 条</p>
+              <p>{count} 条线索</p>
               <h3>{group.label}</h3>
               <span>{group.description}</span>
             </div>
@@ -67,7 +76,7 @@ import {
         <p class="eyebrow">联动筛选</p>
         <h2 id="filter-title">按地点与维度找线索</h2>
       </div>
-      <p aria-live="polite">当前显示 <strong id="history-visible-count">{historyEntries.length}</strong> 条示例数据</p>
+      <p aria-live="polite">当前显示 <strong id="history-visible-count">{historyEntries.length}</strong> 条线索</p>
     </div>
 
     <div class="history-filter-row">
@@ -101,13 +110,27 @@ import {
         ))}
       </div>
     </div>
+
+    <div class="history-filter-row">
+      <span>状态</span>
+      <div>
+        <button type="button" class="selected" data-history-completion="all" aria-pressed="true">全部</button>
+        <button type="button" data-history-completion="incomplete" aria-pressed="false">未完成清单</button>
+      </div>
+    </div>
+
+    <div class="history-credibility-notes" aria-label="状态词解释">
+      {credibilityNotes.map((note) => (
+        <p><b>{note.label}</b><span>{note.text}</span></p>
+      ))}
+    </div>
   </section>
 
   <section class="history-feature-topic" id="featured">
     <div class="shell">
       <div class="history-heading light">
         <div>
-          <p class="eyebrow">专题策展 · 示例数据</p>
+          <p class="eyebrow">专题策展</p>
           <h2>《围垦记忆：向潮水夺地》</h2>
         </div>
         <p>用三段不同类型、互相待考的线索，示范如何把一个地方主题整理成可继续补充的策展。</p>
@@ -128,7 +151,7 @@ import {
       >
         <div class="history-heading">
           <div>
-            <p class="eyebrow">示例数据 · 长期档案</p>
+            <p class="eyebrow">长期档案</p>
             <h2 id={`title-${group.key}`}>{group.label}</h2>
           </div>
           <p>{group.description}</p>
@@ -144,9 +167,9 @@ import {
 
   <section class="shell history-guidance">
     <div>
-      <p class="eyebrow">关于这些示例</p>
+      <p class="eyebrow">关于整理方法</p>
       <h2>不是定论，而是一套可被补充和纠错的档案方法</h2>
-      <p>所有人物、年代、地点、授权与可信度均为演示数据。真实采集时，须先取得口述、照片、家族资料和自然发现相关权利人的明确同意。</p>
+      <p>整理时把口述、文献、旧照和实地看到的内容分开记录。真实采集须先取得口述、照片、家族资料和自然发现相关权利人的明确同意。</p>
     </div>
     <div class="history-guidance-links">
       <a href={withBase('/history/upload')}>看看如何整理记忆 <span aria-hidden="true">→</span></a>
@@ -159,12 +182,14 @@ import {
 <script>
   const locationButtons = document.querySelectorAll<HTMLButtonElement>('[data-history-location]');
   const dimensionButtons = document.querySelectorAll<HTMLButtonElement>('[data-history-dimension]');
+  const completionButtons = document.querySelectorAll<HTMLButtonElement>('[data-history-completion]');
   const historyCards = document.querySelectorAll<HTMLElement>('.history-collection [data-history-card]');
   const historySections = document.querySelectorAll<HTMLElement>('[data-history-section]');
   const visibleCount = document.querySelector<HTMLElement>('#history-visible-count');
 
   let selectedLocation = 'all';
   let selectedDimension = 'all';
+  let selectedCompletion = 'all';
 
   const updateHistoryFilters = () => {
     let count = 0;
@@ -174,7 +199,9 @@ import {
         selectedLocation === 'all' || card.dataset.location === selectedLocation;
       const matchesDimension =
         selectedDimension === 'all' || card.dataset.dimension === selectedDimension;
-      const isVisible = matchesLocation && matchesDimension;
+      const matchesCompletion =
+        selectedCompletion === 'all' || card.dataset.incomplete === 'true';
+      const isVisible = matchesLocation && matchesDimension && matchesCompletion;
 
       card.hidden = !isVisible;
       if (isVisible) count += 1;
@@ -189,7 +216,7 @@ import {
 
   const bindFilter = (
     buttons: NodeListOf<HTMLButtonElement>,
-    attribute: 'historyLocation' | 'historyDimension',
+    attribute: 'historyLocation' | 'historyDimension' | 'historyCompletion',
     onSelect: (value: string) => void,
   ) => {
     buttons.forEach((button) => {
@@ -212,6 +239,10 @@ import {
 
   bindFilter(dimensionButtons, 'historyDimension', (value) => {
     selectedDimension = value;
+  });
+
+  bindFilter(completionButtons, 'historyCompletion', (value) => {
+    selectedCompletion = value;
   });
 </script>
 
@@ -415,6 +446,31 @@ import {
     border-color: var(--ink);
   }
 
+  .history-credibility-notes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 18px;
+    margin-top: 17px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .history-credibility-notes p {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.66rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .history-credibility-notes b {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
   .history-feature-topic {
     margin-top: 76px;
     padding-block: 82px;
@@ -510,6 +566,10 @@ import {
     }
 
     .history-filter-row {
+      grid-template-columns: 1fr;
+    }
+
+    .history-credibility-notes {
       grid-template-columns: 1fr;
     }
 

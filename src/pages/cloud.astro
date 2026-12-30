@@ -4,106 +4,104 @@ import { withBase } from '../lib/url';
 import { historyEntries } from '../data/history';
 
 const openHistoryEntries = historyEntries
-  .filter(
-    (entry) =>
-      entry.action === '待认领' ||
-      entry.progress === '待拍照' ||
-      entry.progress === '待采访',
-  )
   .map((entry) => ({
-    ...entry,
+    entry,
     pendingLabel:
       entry.action === '待认领'
         ? '待认领'
-        : entry.progress === '待拍照'
-          ? '待拍照'
-          : '待采访',
+        : entry.credibility === '实地待拍'
+          ? '实地待拍'
+          : entry.progress === '待采访'
+            ? '待采访'
+            : '',
+  }))
+  .filter(({ pendingLabel }) => pendingLabel !== '')
+  .map((entry) => ({
+    ...entry.entry,
+    pendingLabel: entry.pendingLabel,
   }));
 
 const guides = [
   {
     no: '01',
-    title: '在地云人',
-    subtitle: '住在这里，也愿意从线上多认识一次',
-    text: '如果你住在瓜沥，可以先去记忆里找一条熟悉的路，再去点子池看看有没有想一起试的小事。',
+    title: '家里人',
+    subtitle: '住在瓜沥，或从瓜沥走出去的人',
+    text: '这里不是身份判断，只是给熟悉瓜沥的人留一盏灯。先从记忆或自留地看看，都随你。',
     links: [
-      { href: '/history', label: '去看地方记忆' },
-      { href: '/plant', label: '去点子池找搭子' },
+      { href: '/history', label: '翻翻记忆档案' },
+      { href: '/plant', label: '看看种瓜得瓜' },
     ],
   },
   {
     no: '02',
-    title: '离乡云人',
-    subtitle: '人离开了，心还留着一条回来的路',
-    text: '如果你暂时不在瓜沥，可以从一条熟悉的声音或一段地方记忆开始，也可以留下你想补全的线索。',
+    title: '有缘人',
+    subtitle: '与瓜沥有故事、记忆或情感连接的人',
+    text: '可能是一条街、一道菜、一个还记得的名字。先翻翻旧事，也可以在想起时补一条线索。',
     links: [
-      { href: '/history', label: '进入记忆 · 游子模式占位' },
-      { href: '/history/contribute', label: '补充一段线索' },
+      { href: '/history', label: '从记忆慢慢看起' },
+      { href: '/history/contribute', label: '看看怎样寄来线索' },
     ],
   },
   {
     no: '03',
-    title: '缘来云人',
-    subtitle: '没有血缘地缘，也可以因为喜欢而靠近',
-    text: '如果你因为一次旅行、一门手艺或一个故事认识瓜沥，可以先从地方线索和点子池慢慢逛起。',
+    title: '远方客',
+    subtitle: '对瓜沥好奇、愿意了解的人',
+    text: '不一定有旧事，也不必急着做什么，先看看风物与来路。',
     links: [
-      { href: '/history/contribute', label: '查看补充线索说明' },
-      { href: '/plant', label: '看看点子池' },
+      { href: '/history', label: '先读一段地方来路' },
+      { href: '/history/roam', label: '看看游子模式说明' },
     ],
   },
 ];
 
 const agreements = [
-  '不消费、不猎奇：把地方和人当作真实生活，而不是打卡素材。',
-  '不越界：不追问他人不愿公开的住址、家庭和私人经历。',
-  '不功利：不借云瓜沥身份做商业导流、募资或利益交换。',
-  '不冒名：不以官方机构、地方组织或他人身份发布内容。',
-  '重授权、重隐私：照片、口述、家族资料和自然发现先确认能否公开。',
+  '表达基于尊重：在记录、分享关于他人或地方的故事时，先取得同意，尊重隐私，不代替任何人发言，不冒充官方或他人身份。',
+  '保持非官方性：这里是无委托的民间记录，不承接官方宣传或商业推广任务，也不把居民当素材。',
 ];
 
 const sampleCards = [
   {
     id: 'GL-2026-7A3C',
-    type: '在地云人',
-    name: '在地设想角色 · A',
-    coordinate: '瓜沥老街',
-    ability: '会拍老照片，也爱听老人讲从前',
-    bond: '每天经过老街，想把它慢慢记下来。',
-    manifesto: '我住在瓜沥，也愿意在这里认识新的邻居。',
+    type: '家里人',
+    name: '设想角色 · 家里人',
+    coordinate: '瓜沥',
+    ability: '记得老街的几种声音',
+    bond: '家门口就是每天经过的老街。',
+    manifesto: '我在瓜沥，也愿意把这些日常慢慢记下来。',
   },
   {
     id: 'GL-2026-2F8M',
-    type: '离乡云人',
-    name: '离乡设想角色 · B',
-    coordinate: '杭州 · 滨江',
-    ability: '能听懂萧山话，擅长整理旧档案',
-    bond: '从小在外婆家过暑假，还记得河边的风。',
-    manifesto: '我离开了瓜沥，但和这里的联系没有断。',
+    type: '有缘人',
+    name: '设想角色 · 有缘人',
+    coordinate: '浙江 · 杭州',
+    ability: '能听懂萧山话，喜欢整理旧档案',
+    bond: '还记得河边的一阵风和一个旧地名。',
+    manifesto: '我还留着与瓜沥有关的记忆，也愿意慢慢补全它。',
   },
   {
     id: 'GL-2026-9K1Q',
-    type: '缘来云人',
-    name: '缘来设想角色 · C',
-    coordinate: '上海 · 杨浦',
-    ability: '会把口述整理成清楚的时间线',
-    bond: '因为一次老街散步，开始好奇这里的手艺。',
-    manifesto: '我与瓜沥没有既定关系，却愿意从一段故事开始认识它。',
+    type: '远方客',
+    name: '设想角色 · 远方客',
+    coordinate: '上海',
+    ability: '会把零散线索整理成时间线',
+    bond: '因为一条老街，开始好奇这里的手艺。',
+    manifesto: '我还不熟悉瓜沥，愿意先从一段故事慢慢了解。',
   },
 ];
 ---
 
-<BaseLayout title="云瓜沥" description="身在瓜沥，或心在瓜沥。">
+<BaseLayout title="云瓜沥" description="身在瓜沥，或心系瓜沥。">
   <section class="page-hero cloud-hero">
     <div class="shell page-hero-inner">
       <div>
         <p class="eyebrow"><span></span> CLOUD GUALI</p>
         <h1>云瓜沥</h1>
-        <p>身在瓜沥，或心在瓜沥。</p>
+        <p>身在瓜沥，或心系瓜沥。</p>
       </div>
       <div class="page-stamp cloud-stamp" aria-hidden="true">
-        <span>数字联结</span>
+        <span>身在瓜沥</span>
         <strong>云</strong>
-        <small>不是户籍</small>
+        <small>心系瓜沥</small>
       </div>
     </div>
   </section>
@@ -115,12 +113,21 @@ const sampleCards = [
     </aside>
   </section>
 
+  <section class="shell cloud-letter-wrap" aria-label="给远方的瓜沥人">
+    <article class="cloud-letter">
+      <p class="letter-to">给远方的瓜沥人：</p>
+      <p>一口味道、一条老街、一个还记得的名字，都是连着瓜沥的线。</p>
+      <p>无论走多远、此刻在哪里，只要心里还留着这一角，这里就为你亮着灯。</p>
+      <p class="letter-sign">—— 云瓜沥</p>
+      <p class="letter-invite">如果你也想起了一条街、一个味道、一个名字，可以写下来寄给我们；不催回音，慢慢整理进档案。</p>
+    </article>
+  </section>
+
   <section class="shell cloud-definition">
     <p class="eyebrow">这里说的“云”</p>
-    <h2>“云”不是人不在瓜沥，<br />而是借助数字空间建立联结。</h2>
+    <h2>云是说：人哪怕在远方，<br />也能借这一页小站，和瓜沥隔水相连。</h2>
     <div class="definition-grid">
-      <p><strong>云籍卡是纪念卡，不是户籍。</strong>它不改变任何身份认定，也不用于分配资源或判断谁更“属于”瓜沥。</p>
-      <p><strong>云瓜沥人不按户籍、按缘分。</strong>住在瓜沥的、离开瓜沥的、和瓜沥有故事的，都可以成为云瓜沥人。</p>
+      <p><strong>住在瓜沥的、离开瓜沥的、和瓜沥有故事的，都可以是云瓜沥人。</strong>这里不把人分成固定身份，只留一张可以自己选择的视角。</p>
     </div>
   </section>
 
@@ -130,19 +137,19 @@ const sampleCards = [
         <p class="eyebrow">云籍卡 · 示例生成器</p>
         <h2 id="generator-title">写一张只属于当前页面的纪念卡</h2>
       </div>
-      <p>请只填写愿意公开展示的信息。这里不建群、不匹配搭子，也不把你分成某种固定身份。</p>
+      <p>请只填写愿意公开展示的信息。这里不建群，也不替你判断身份或安排任务。</p>
     </div>
 
     <div class="cloud-generator-layout">
       <form class="cloud-generator" id="cloud-card-generator" autocomplete="off">
         <label>
           <span>昵称 <b>必填</b></span>
-          <input id="cloud-nickname" type="text" maxlength="20" required placeholder="如：阿沥" />
+          <input id="cloud-nickname" type="text" maxlength="20" required placeholder="如：一个昵称" />
         </label>
 
         <label>
           <span>当前坐标</span>
-          <input id="cloud-coordinate" type="text" maxlength="30" placeholder="填到村/社区即可，如“瓜沥老街”，不用门牌" />
+          <input id="cloud-coordinate" type="text" maxlength="30" placeholder="填到村/社区即可，如“瓜沥老街”，不填门牌" />
         </label>
 
         <label>
@@ -151,17 +158,24 @@ const sampleCards = [
         </label>
 
         <label class="full-field">
-          <span>你和瓜沥的缘分</span>
+          <span>缘分</span>
           <textarea id="cloud-bond" rows="3" maxlength="120" placeholder="写一个愿意公开的小故事或一段联系"></textarea>
+          <div class="bond-prompts" aria-label="连接提示词">
+            <span>一条街的名字</span>
+            <span>一道菜</span>
+            <span>一个人</span>
+            <span>一个声音</span>
+            <span>一个季节</span>
+          </div>
         </label>
 
         <label class="full-field">
-          <span>自选云人类型 <em>不强制，不自动判定</em></span>
+          <span>自选视角 <em>不强制，不自动判定</em></span>
           <select id="cloud-type">
             <option value="">暂不选择</option>
-            <option value="在地云人">在地云人</option>
-            <option value="离乡云人">离乡云人</option>
-            <option value="缘来云人">缘来云人</option>
+            <option value="身在瓜沥">身在瓜沥</option>
+            <option value="曾在瓜沥">曾在瓜沥</option>
+            <option value="心系瓜沥">心系瓜沥</option>
           </select>
         </label>
 
@@ -195,7 +209,7 @@ const sampleCards = [
             <div><dt>生成日期</dt><dd id="cloud-card-date">—</dd></div>
           </dl>
           <p class="cloud-card-manifesto" id="cloud-card-manifesto">—</p>
-          <small>纪念卡不是官方身份证或户籍凭证</small>
+          <small>纪念卡而已：不改身份，不赋权益，刷新即散。</small>
         </article>
       </div>
     </div>
@@ -204,18 +218,17 @@ const sampleCards = [
   <section class="shell cloud-samples" id="sample-cards" aria-labelledby="sample-title">
     <div class="cloud-section-heading">
       <div>
-        <p class="eyebrow">三类设想角色 · 示例</p>
-        <h2 id="sample-title">三种靠近瓜沥的设想方式</h2>
+        <p class="eyebrow">角色描述，不是筛选维度</p>
+        <h2 id="sample-title">三种与瓜沥靠近的方式</h2>
       </div>
-      <p>类型只是方便介绍自己，不是身份等级，也不是系统对你的判断。</p>
+      <p>角色只是方便描述彼此和瓜沥的关系，不是身份等级，也不会自动判定。</p>
     </div>
 
     <div class="sample-cloud-grid">
       {sampleCards.map((card) => (
         <article class="cloud-card sample-cloud-card">
           <div class="cloud-card-stamps">
-            <span>设想角色·示例</span>
-            <span>{card.type}</span>
+            <span>设想角色 · {card.type}</span>
           </div>
           <p class="cloud-card-id">{card.id}</p>
           <div class="cloud-card-mark" aria-hidden="true">云</div>
@@ -226,7 +239,7 @@ const sampleCards = [
             <div><dt>瓜沥缘分</dt><dd>{card.bond}</dd></div>
           </dl>
           <p class="cloud-card-manifesto">{card.manifesto}</p>
-          <small>设想角色·示例｜纪念卡不是官方身份证或户籍凭证</small>
+          <small>纪念卡而已：不改身份，不赋权益，刷新即散。</small>
         </article>
       ))}
     </div>
@@ -260,10 +273,10 @@ const sampleCards = [
   <section class="shell cloud-open-history" aria-labelledby="open-history-title">
     <div class="cloud-section-heading">
       <div>
-        <p class="eyebrow">来自地方档案 · 静态引用</p>
-        <h2 id="open-history-title">待认领线索</h2>
+        <p class="eyebrow">档案缺口 · 静态引用</p>
+        <h2 id="open-history-title">档案里还挂着的缺口（想补时再看）</h2>
       </div>
-      <p>以下条目直接读取地方档案中待认领、待采访或待拍照的记录，不另编人物，也不代表已经有人认领。</p>
+      <p>以下直接从地方档案的实际状态里取：待认领、实地待拍或待采访。缺哪一项就不筛哪一项，也不另编人物。</p>
     </div>
 
     {openHistoryEntries.length > 0 ? (
@@ -278,7 +291,7 @@ const sampleCards = [
         ))}
       </div>
     ) : (
-      <p class="open-history-empty">地方档案中暂时没有可列出的待认领线索。</p>
+      <p class="open-history-empty">眼下没有挂着的缺口，先去记忆里翻翻。</p>
     )}
   </section>
 
@@ -325,7 +338,7 @@ const sampleCards = [
     <div class="cloud-section-heading">
       <div>
         <p class="eyebrow">云瓜沥公约</p>
-        <h2>靠近之前，先守住五条边界</h2>
+        <h2>靠近之前，先记住两条约定</h2>
       </div>
     </div>
     <ol class="agreement-list">
@@ -364,10 +377,10 @@ const sampleCards = [
   };
 
   const getManifesto = (type: string) => {
-    if (type === '在地云人') return '我住在瓜沥，也愿意在这里认识新的邻居。';
-    if (type === '离乡云人') return '我离开了瓜沥，但和这里的联系没有断。';
-    if (type === '缘来云人') return '我与瓜沥没有既定关系，却愿意从一段故事开始认识它。';
-    return '我因为缘分来到这里，也愿意认真听一段瓜沥故事。';
+    if (type === '身在瓜沥') return '我在瓜沥，也愿意把这里的一街一味慢慢记下来。';
+    if (type === '曾在瓜沥') return '我曾在瓜沥生活，仍愿意把记得的来路慢慢补全。';
+    if (type === '心系瓜沥') return '无论此刻在哪里，我心里总留着与瓜沥相连的一条线。';
+    return '我因一段缘分来到这一页，也愿意认真听一段瓜沥故事。';
   };
 
   form?.addEventListener('submit', (event) => {
@@ -405,6 +418,17 @@ const sampleCards = [
     background: #a9ccb8;
   }
 
+  .cloud-stamp > span,
+  .cloud-stamp > strong,
+  .cloud-stamp > small {
+    white-space: nowrap;
+  }
+
+  .cloud-stamp > small {
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+  }
+
   .cloud-declaration-wrap {
     margin-top: 24px;
   }
@@ -435,6 +459,48 @@ const sampleCards = [
     font-size: 0.78rem;
   }
 
+  .cloud-letter-wrap {
+    padding-top: 38px;
+  }
+
+  .cloud-letter {
+    max-width: 900px;
+    padding: 30px 34px;
+    text-align: left;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--coral);
+  }
+
+  .cloud-letter p {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 1.04rem;
+    line-height: 1.9;
+  }
+
+  .cloud-letter .letter-to {
+    margin-bottom: 16px;
+    color: var(--coral);
+    font-size: 1.16rem;
+    font-weight: 700;
+  }
+
+  .cloud-letter .letter-sign {
+    margin: 20px 0;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .cloud-letter .letter-invite {
+    margin: 0;
+    padding-top: 15px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+  }
+
   .cloud-definition {
     padding-block: 82px 68px;
     text-align: left;
@@ -451,8 +517,7 @@ const sampleCards = [
 
   .definition-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: 1fr;
     margin-top: 38px;
   }
 
@@ -565,6 +630,22 @@ const sampleCards = [
     resize: vertical;
   }
 
+  .bond-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .bond-prompts span {
+    padding: 3px 8px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.6rem;
+  }
+
   .cloud-generator input:focus,
   .cloud-generator textarea:focus,
   .cloud-generator select:focus {
@@ -640,7 +721,7 @@ const sampleCards = [
     font-weight: 700;
   }
 
-  .cloud-card-stamps span:last-child {
+  .cloud-card-stamps span:nth-child(2) {
     color: var(--cream);
     background: rgba(255, 250, 240, 0.15);
   }
@@ -977,7 +1058,7 @@ const sampleCards = [
 
   .agreement-list {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin: 0;
     padding: 0;
@@ -1054,13 +1135,12 @@ const sampleCards = [
     }
 
     .agreement-list {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 640px) {
     .cloud-declaration,
-    .definition-grid,
     .cloud-generator {
       grid-template-columns: 1fr;
     }
@@ -1076,6 +1156,10 @@ const sampleCards = [
 
     .cloud-generator {
       padding: 21px;
+    }
+
+    .cloud-letter {
+      padding: 23px;
     }
 
     .cloud-form-action {

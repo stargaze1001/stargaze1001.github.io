@@ -20,6 +20,10 @@ const symbolByDimension = {
   nature: '山',
 };
 const symbol = symbolByDimension[entry.dimension];
+const isIncomplete =
+  entry.action === '待认领' ||
+  entry.credibility === '实地待拍' ||
+  entry.progress === '待采访';
 ---
 
 <article
@@ -27,6 +31,7 @@ const symbol = symbolByDimension[entry.dimension];
   data-history-card
   data-location={entry.locationKey}
   data-dimension={entry.dimension}
+  data-incomplete={String(isIncomplete)}
 >
   <a href={withBase(`/history/memories/${entry.id}`)} aria-label={`查看档案：${entry.title}`}>
     <div class="history-card-art">
