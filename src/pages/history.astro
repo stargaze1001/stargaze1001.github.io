@@ -588,4 +588,347 @@ const credibilityNotes = [
       padding: 24px;
     }
   }
+
+  /* Bound local gazetteer pages */
+  .history-hero h1 {
+    max-width: 900px;
+  }
+
+  .history-hero .history-stamp {
+    color: var(--mist);
+    background: var(--paper-light);
+    border-color: currentColor;
+  }
+
+  .history-declaration-wrap {
+    margin-top: 0;
+  }
+
+  .history-declaration {
+    gap: 14px;
+    padding: 15px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .history-declaration strong {
+    padding: 4px 8px;
+    color: var(--mist);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .history-declaration p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .history-portals {
+    padding-block: 68px 0;
+  }
+
+  .history-heading,
+  .history-filter-heading {
+    margin-bottom: 26px;
+  }
+
+  .history-heading h2,
+  .history-filter-heading h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  .history-heading > p,
+  .history-filter-heading > p {
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .history-portal-grid {
+    gap: 0;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 0;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .history-portal-card,
+  .portal-memory,
+  .portal-archive,
+  .portal-discovery {
+    min-height: 192px;
+    padding: 25px 25px 22px;
+    background: transparent;
+    border: 0;
+    border-top: 2px solid var(--line-strong);
+  }
+
+  .portal-memory {
+    border-top-color: var(--brick);
+  }
+
+  .portal-archive {
+    border-top-color: var(--sage);
+  }
+
+  .portal-discovery {
+    border-top-color: var(--ochre);
+  }
+
+  .history-portal-card + .history-portal-card {
+    border-left: 1px solid var(--line);
+  }
+
+  .history-portal-card:hover {
+    background: var(--paper-deep);
+    box-shadow: none;
+    transform: translateY(-2px);
+  }
+
+  .portal-no {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .history-portal-card p {
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .history-portal-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.48rem;
+  }
+
+  .history-portal-card div > span {
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .history-portal-card > b {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .history-filter-panel {
+    margin-top: 24px;
+    padding: 25px 27px 23px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+  }
+
+  .history-filter-heading {
+    margin-bottom: 18px;
+  }
+
+  .history-filter-heading strong {
+    color: var(--brick);
+    font-size: 1rem;
+  }
+
+  .history-filter-row {
+    grid-template-columns: 54px 1fr;
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  .history-filter-row + .history-filter-row {
+    margin-top: 11px;
+  }
+
+  .history-filter-row > span {
+    padding-top: 6px;
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .history-filter-row > div {
+    gap: 6px;
+  }
+
+  .history-filter-row button {
+    padding: 6px 11px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.71rem;
+    font-weight: 500;
+    transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+  }
+
+  .history-filter-row button:hover {
+    color: var(--ink);
+    background: var(--paper-light);
+    border-color: var(--line-strong);
+  }
+
+  .history-filter-row button.selected {
+    color: var(--brick);
+    background: transparent;
+    border-color: rgba(163, 77, 63, 0.42);
+    box-shadow: inset 0 -2px 0 var(--brick);
+  }
+
+  .history-credibility-notes {
+    gap: 7px 20px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top-style: dashed;
+  }
+
+  .history-credibility-notes p {
+    font-size: 0.65rem;
+  }
+
+  .history-credibility-notes b {
+    color: var(--tea);
+    font-weight: 600;
+  }
+
+  .history-feature-topic {
+    margin-top: 64px;
+    padding-block: 62px;
+    color: var(--ink);
+    background: var(--paper-deep);
+    border-block: 1px solid var(--line);
+  }
+
+  .history-heading.light h2 {
+    color: var(--ink);
+  }
+
+  .history-heading.light > p {
+    color: var(--ink-soft);
+  }
+
+  .history-card-grid {
+    gap: 20px;
+  }
+
+  .history-collections {
+    padding-top: 68px;
+  }
+
+  .history-collection + .history-collection {
+    margin-top: 62px;
+  }
+
+  .history-guidance {
+    gap: 46px;
+    margin-block: 76px;
+    padding: 30px 0;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .history-guidance h2 {
+    font-size: 1.68rem;
+    letter-spacing: -0.02em;
+  }
+
+  .history-guidance p {
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .history-guidance-links {
+    gap: 0;
+  }
+
+  .history-guidance-links a {
+    padding: 11px 2px;
+    color: var(--ink);
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .history-guidance-links a:hover {
+    color: var(--brick);
+    border-bottom-color: var(--brick);
+  }
+
+  @media (max-width: 900px) {
+    .history-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-portal-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .history-portal-card + .history-portal-card {
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .portal-memory {
+      border-top-color: var(--brick);
+    }
+
+    .portal-archive {
+      border-top-color: var(--sage);
+    }
+
+    .portal-discovery {
+      border-top-color: var(--ochre);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .history-hero h1 {
+      font-size: 2.45rem;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+    }
+
+    .history-portals,
+    .history-collections {
+      padding-top: 54px;
+    }
+
+    .history-declaration {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .history-filter-panel {
+      padding: 20px 17px;
+    }
+
+    .history-filter-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .history-card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .history-feature-topic {
+      margin-top: 50px;
+      padding-block: 52px;
+    }
+
+    .history-guidance {
+      margin-block: 58px;
+      padding-block: 25px;
+    }
+  }
 </style>

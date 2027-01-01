@@ -228,4 +228,132 @@ import { withBase } from '../../lib/url';
       width: 100%;
     }
   }
+
+  /* Archive guide sheets */
+  .upload-guide {
+    padding-block: 28px 78px;
+  }
+
+  .history-declaration {
+    gap: 14px;
+    padding: 14px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .history-declaration strong {
+    padding: 4px 8px;
+    color: var(--brick);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .history-declaration p {
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .upload-guide-grid {
+    gap: 16px;
+    margin-top: 23px;
+  }
+
+  .upload-path,
+  .light-path,
+  .deep-path {
+    padding: 25px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--brick);
+  }
+
+  .deep-path {
+    border-top-color: var(--sage);
+  }
+
+  .upload-path-heading {
+    padding-bottom: 11px;
+    border-bottom-color: var(--line);
+  }
+
+  .upload-path-heading span {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+
+  .upload-path-heading strong {
+    color: var(--brick);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .deep-path .upload-path-heading strong {
+    color: var(--sage);
+  }
+
+  .upload-path h2 {
+    margin: 24px 0 19px;
+    font-size: 1.48rem;
+  }
+
+  .upload-path ol {
+    gap: 0;
+  }
+
+  .upload-path li {
+    grid-template-columns: 30px 1fr;
+    gap: 8px;
+    padding-block: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .upload-path li > span {
+    padding-top: 3px;
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.59rem;
+  }
+
+  .upload-path li b {
+    font-size: 0.94rem;
+  }
+
+  .upload-path li p {
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .upload-guide-note {
+    margin-top: 18px;
+    padding: 19px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px dashed var(--line-strong);
+  }
+
+  .upload-guide-note p {
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 640px) {
+    .upload-guide {
+      padding-block: 22px 62px;
+    }
+
+    .history-declaration {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .upload-path {
+      padding: 21px 18px;
+    }
+  }
 </style>

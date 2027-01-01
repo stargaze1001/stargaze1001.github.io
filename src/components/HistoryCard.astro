@@ -235,4 +235,199 @@ const isIncomplete =
   .history-entry-card > a:hover footer b {
     transform: translate(3px, -3px);
   }
+
+  /* Paper archive index card */
+  .history-entry-card {
+    position: relative;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    box-shadow: none;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .history-entry-card.history-personal {
+    border-left-color: var(--brick);
+  }
+
+  .history-entry-card.history-family {
+    border-left-color: var(--ochre);
+  }
+
+  .history-entry-card.history-local {
+    border-left-color: var(--sage);
+  }
+
+  .history-entry-card.history-nature {
+    border-left-color: var(--mist);
+  }
+
+  .history-entry-card:hover {
+    border-top-color: var(--line-strong);
+    border-right-color: var(--line-strong);
+    border-bottom-color: var(--line-strong);
+    box-shadow: 0 8px 22px rgba(60, 50, 40, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .history-entry-card > a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .history-card-art,
+  .history-family .history-card-art,
+  .history-personal .history-card-art,
+  .history-local .history-card-art,
+  .history-nature .history-card-art {
+    height: 124px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .history-card-art::before {
+    width: 70px;
+    height: 70px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+  }
+
+  .history-card-art strong {
+    font-size: 2.72rem;
+    transform: rotate(-3deg);
+  }
+
+  .history-personal .history-card-art strong {
+    color: var(--brick);
+  }
+
+  .history-family .history-card-art strong {
+    color: var(--ochre);
+  }
+
+  .history-local .history-card-art strong {
+    color: var(--sage);
+  }
+
+  .history-nature .history-card-art strong {
+    color: var(--mist);
+  }
+
+  .history-card-art i {
+    right: 19px;
+    bottom: 17px;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .history-status-badge {
+    top: 13px;
+    right: 14px;
+    left: auto;
+    padding: 3px 7px;
+    color: var(--brick);
+    background: transparent;
+    border: 1px solid rgba(163, 77, 63, 0.55);
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transform: rotate(2deg);
+  }
+
+  .history-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px 19px 16px;
+  }
+
+  .history-card-meta {
+    align-items: baseline;
+    margin-bottom: 7px;
+  }
+
+  .history-card-meta span {
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .history-card-meta b {
+    padding: 0;
+    color: var(--tea);
+    background: transparent;
+    border-radius: 0;
+    font-family: var(--mono);
+    font-size: 0.54rem;
+    font-weight: 500;
+  }
+
+  .history-card-type {
+    margin: 0 0 7px !important;
+    color: var(--brick) !important;
+    font-family: var(--mono);
+    font-size: 0.55rem !important;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .history-entry-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.24rem;
+    letter-spacing: -0.015em;
+  }
+
+  .history-entry-card h3 + p {
+    min-height: 99px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.72;
+  }
+
+  .history-card-people {
+    margin-top: 10px;
+    font-size: 0.64rem;
+  }
+
+  .history-card-status {
+    gap: 0;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .history-card-status span {
+    padding: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.56rem;
+    line-height: 1.8;
+  }
+
+  .history-card-status span + span::before {
+    margin-inline: 5px;
+    content: '·';
+    color: var(--tea);
+  }
+
+  .history-entry-card footer {
+    margin-top: auto;
+    padding-top: 13px;
+    color: var(--ink);
+    border-top-color: var(--line);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+  }
 </style>

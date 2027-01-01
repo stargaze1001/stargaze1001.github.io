@@ -1065,20 +1065,23 @@ svg {
 .page-hero {
   position: relative;
   overflow: hidden;
-  padding: 74px 0 68px;
+  padding: 62px 0 54px;
   border-bottom: 1px solid var(--line);
-  background: var(--paper-deep);
+  background: var(--paper);
 }
 
 .page-hero::after {
   position: absolute;
-  top: -180px;
-  right: 8%;
-  width: 420px;
-  height: 420px;
+  top: auto;
+  right: 5%;
+  bottom: 16px;
+  width: 300px;
+  height: 92px;
   content: '';
-  border: 62px solid rgba(230, 107, 79, 0.13);
+  border: 0;
+  border-top: 1px solid rgba(120, 144, 154, 0.2);
   border-radius: 50%;
+  transform: rotate(-4deg);
 }
 
 .page-hero-inner {
@@ -1093,10 +1096,10 @@ svg {
 .page-hero h1 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(3rem, 7vw, 5.7rem);
+  font-size: clamp(2.75rem, 6vw, 4.9rem);
   font-weight: 900;
-  letter-spacing: -0.06em;
-  line-height: 1.08;
+  letter-spacing: -0.05em;
+  line-height: 1.14;
 }
 
 .page-hero-inner > div > p:last-child {
@@ -1106,29 +1109,31 @@ svg {
 }
 
 .page-stamp {
-  width: 118px;
-  height: 118px;
+  width: 92px;
+  height: 92px;
   flex: none;
   display: grid;
   place-content: center;
   text-align: center;
-  background: var(--yellow);
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  box-shadow: 5px 6px 0 var(--ink);
-  transform: rotate(5deg);
+  color: var(--brick);
+  background: var(--paper-light);
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  box-shadow: none;
+  transform: rotate(-3deg);
 }
 
 .page-stamp span,
 .page-stamp small {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .page-stamp strong {
   font-family: var(--display);
-  font-size: 2.3rem;
+  font-size: 1.68rem;
   line-height: 1.1;
 }
 
@@ -1682,11 +1687,13 @@ svg {
 }
 
 .plant-stamp {
-  background: #9cc0aa;
+  color: var(--sage);
+  background: transparent;
 }
 
 .history-stamp {
-  background: var(--sky);
+  color: var(--mist);
+  background: transparent;
 }
 
 .proposal-grid {

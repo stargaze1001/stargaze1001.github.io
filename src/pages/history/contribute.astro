@@ -230,4 +230,133 @@ import { withBase } from '../../lib/url';
       padding: 24px;
     }
   }
+
+  /* Paper slips for email contributions */
+  .contribute-guide {
+    padding-block: 28px 78px;
+  }
+
+  .contribute-notice {
+    gap: 14px;
+    padding: 14px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .contribute-notice strong {
+    padding: 4px 8px;
+    color: var(--mist);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .contribute-notice p {
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .contribute-grid {
+    gap: 14px;
+    margin-top: 23px;
+  }
+
+  .contribute-grid article,
+  .contribute-grid article:nth-child(1),
+  .contribute-grid article:nth-child(2),
+  .contribute-grid article:nth-child(3) {
+    min-height: 315px;
+    padding: 24px 22px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--brick);
+  }
+
+  .contribute-grid article:nth-child(2) {
+    border-top-color: var(--sage);
+  }
+
+  .contribute-grid article:nth-child(3) {
+    border-top-color: var(--ochre);
+  }
+
+  .contribute-grid article > span {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .contribute-grid h2 {
+    margin: 27px 0 11px;
+    font-size: 1.5rem;
+  }
+
+  .contribute-grid p {
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  .contribute-grid ul {
+    gap: 5px;
+    margin-top: 18px;
+    padding: 15px 0 0 17px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.73rem;
+    line-height: 1.7;
+  }
+
+  .contribute-correct {
+    gap: 30px;
+    margin-top: 18px;
+    padding: 27px 0;
+    color: var(--ink);
+    background: transparent;
+    border-block: 1px solid var(--line);
+  }
+
+  .contribute-correct .eyebrow {
+    color: var(--tea);
+  }
+
+  .contribute-correct h2 {
+    font-size: 1.52rem;
+  }
+
+  .contribute-correct p:last-child {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.75;
+  }
+
+  .contribute-actions {
+    gap: 9px;
+  }
+
+  @media (max-width: 640px) {
+    .contribute-guide {
+      padding-block: 22px 62px;
+    }
+
+    .contribute-notice {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .contribute-grid article,
+    .contribute-grid article:nth-child(1),
+    .contribute-grid article:nth-child(2),
+    .contribute-grid article:nth-child(3) {
+      min-height: 0;
+      padding: 21px 18px;
+    }
+
+    .contribute-correct {
+      padding: 23px 0;
+    }
+  }
 </style>
