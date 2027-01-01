@@ -6,9 +6,9 @@
   --ink-soft: #55605a;
   --brick: #9e584c;
   --vermilion: #a34d3f;
-  --sage: #74867a;
-  --ochre: #aa9157;
-  --mist: #78909a;
+  --sage: #536b5e;
+  --ochre: #806a38;
+  --mist: #536f7b;
   --tea: #866d5d;
   --coral: var(--brick);
   --yellow: var(--ochre);
@@ -328,9 +328,9 @@ svg {
   inset: 0;
   content: '';
   opacity: 0.28;
-  background-image: radial-gradient(rgba(23, 62, 53, 0.26) 0.75px, transparent 0.75px);
+  background-image: none;
   background-size: 17px 17px;
-  mask-image: linear-gradient(to right, transparent 2%, #000 84%, transparent);
+  mask-image: none;
   pointer-events: none;
 }
 
@@ -429,7 +429,7 @@ svg {
   content: '';
   background: var(--yellow);
   border-radius: 50%;
-  box-shadow: 0 0 0 9px rgba(242, 184, 75, 0.18);
+  box-shadow: none;
 }
 
 .hero-poster {
@@ -443,7 +443,7 @@ svg {
   color: var(--cream);
   background: var(--coral);
   border: 2px solid var(--ink);
-  box-shadow: 16px 18px 0 var(--ink);
+  box-shadow: var(--shadow-paper);
   transform: rotate(4deg);
 }
 
@@ -497,7 +497,7 @@ svg {
   padding: 7px 12px;
   border: 1px solid var(--ink);
   background: var(--cream);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: none;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -604,7 +604,7 @@ svg {
 
 .module-card:hover {
   transform: translate(-4px, -6px);
-  box-shadow: 8px 9px 0 var(--ink);
+  box-shadow: 0 8px 22px rgba(60, 50, 40, 0.06);
 }
 
 .tone-coral {
@@ -720,7 +720,7 @@ svg {
   inset: 0;
   content: '';
   opacity: 0.22;
-  background-image: linear-gradient(120deg, transparent 48%, rgba(255, 255, 255, 0.9) 49%, rgba(255, 255, 255, 0.9) 51%, transparent 52%);
+  background-image: none;
   background-size: 32px 32px;
 }
 
@@ -762,7 +762,7 @@ svg {
   font-size: 6.6rem;
   font-weight: 900;
   line-height: 1;
-  text-shadow: 4px 4px 0 rgba(23, 62, 53, 0.35);
+  text-shadow: none;
   transform: translate(-50%, -54%) rotate(-5deg);
 }
 
@@ -988,7 +988,7 @@ svg {
   overflow: hidden;
   background: var(--yellow);
   border: 1px solid var(--ink);
-  box-shadow: 10px 11px 0 var(--ink);
+  box-shadow: var(--shadow-paper);
 }
 
 .weekly-callout::after {
@@ -1269,7 +1269,7 @@ svg {
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--ink);
-  box-shadow: 12px 13px 0 var(--ink);
+  box-shadow: none;
 }
 
 .detail-cover::before {
@@ -1277,7 +1277,7 @@ svg {
   inset: 0;
   content: '';
   opacity: 0.24;
-  background-image: linear-gradient(135deg, transparent 46%, rgba(255, 255, 255, 0.85) 47%, rgba(255, 255, 255, 0.85) 53%, transparent 54%);
+  background-image: none;
   background-size: 44px 44px;
 }
 
@@ -1289,7 +1289,7 @@ svg {
   font-size: 10rem;
   font-weight: 900;
   line-height: 1;
-  text-shadow: 6px 7px 0 rgba(23, 62, 53, 0.38);
+  text-shadow: none;
   transform: rotate(-5deg);
 }
 
@@ -1478,7 +1478,7 @@ svg {
 
 .external-button.available:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 0 var(--cream);
+  box-shadow: none;
 }
 
 .external-button.available small {
@@ -2233,7 +2233,7 @@ svg {
     width: 220px;
     height: 295px;
     padding: 19px;
-    box-shadow: 10px 12px 0 var(--ink);
+    box-shadow: var(--shadow-paper);
   }
 
   .hero-poster strong {

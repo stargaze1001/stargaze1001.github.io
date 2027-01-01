@@ -692,7 +692,7 @@ const sampleCards = [
     text-align: left;
     background: var(--ink);
     border: 1px solid var(--ink);
-    box-shadow: 10px 11px 0 var(--coral);
+    box-shadow: var(--shadow-paper);
   }
 
   .cloud-card::before {
@@ -811,7 +811,7 @@ const sampleCards = [
   .generated-placeholder {
     justify-content: center;
     background: #5d7f75;
-    box-shadow: 10px 11px 0 var(--yellow);
+    box-shadow: none;
   }
 
   .generated-placeholder h3 {
@@ -837,12 +837,12 @@ const sampleCards = [
 
   .sample-cloud-card:nth-child(2) {
     background: #315f59;
-    box-shadow: 10px 11px 0 var(--sky);
+    box-shadow: none;
   }
 
   .sample-cloud-card:nth-child(3) {
     background: #8b563f;
-    box-shadow: 10px 11px 0 var(--yellow);
+    box-shadow: none;
   }
 
   .cloud-guide-section {
@@ -1185,6 +1185,979 @@ const sampleCards = [
       flex-direction: column;
       margin-bottom: 60px;
       padding: 23px;
+    }
+  }
+
+  /* Faraway letter, identity slips and keepsake ticket */
+  .cloud-hero .cloud-stamp {
+    width: 98px;
+    height: 98px;
+    color: var(--vermilion);
+    background: var(--paper-light);
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 5px var(--paper-light), inset 0 0 0 6px rgba(163, 77, 63, 0.35);
+    transform: rotate(-4deg);
+  }
+
+  .cloud-hero .cloud-stamp > span,
+  .cloud-hero .cloud-stamp > strong,
+  .cloud-hero .cloud-stamp > small {
+    white-space: nowrap;
+  }
+
+  .cloud-hero .cloud-stamp > span,
+  .cloud-hero .cloud-stamp > small {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .cloud-hero .cloud-stamp > strong {
+    font-size: 1.82rem;
+    line-height: 1.15;
+  }
+
+  .cloud-declaration-wrap {
+    margin-top: 0;
+  }
+
+  .cloud-declaration {
+    gap: 14px;
+    padding: 14px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .cloud-declaration strong {
+    padding: 4px 8px;
+    color: var(--mist);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .cloud-declaration p {
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .cloud-letter-wrap {
+    padding-top: 33px;
+  }
+
+  .cloud-letter {
+    position: relative;
+    max-width: 880px;
+    padding: 33px 92px 34px 39px;
+    overflow: hidden;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .cloud-letter::before {
+    position: absolute;
+    top: 24px;
+    right: 27px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    content: '云';
+    color: rgba(163, 77, 63, 0.62);
+    border: 1.5px double currentColor;
+    border-radius: 50%;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    transform: rotate(7deg);
+  }
+
+  .cloud-letter::after {
+    position: absolute;
+    top: 47px;
+    right: 75px;
+    width: 29px;
+    content: '';
+    border-top: 1px solid rgba(163, 77, 63, 0.34);
+    border-bottom: 1px solid rgba(163, 77, 63, 0.34);
+    height: 7px;
+    transform: rotate(-4deg);
+  }
+
+  .cloud-letter p {
+    max-width: 700px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.92;
+  }
+
+  .cloud-letter .letter-to {
+    margin-bottom: 15px;
+    color: var(--brick);
+    font-size: 1.1rem;
+  }
+
+  .cloud-letter .letter-sign {
+    margin: 19px 0;
+    color: var(--tea);
+    font-family: var(--display);
+    font-size: 0.95rem;
+  }
+
+  .cloud-letter .letter-invite {
+    margin-top: 0;
+    padding-top: 15px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.79rem;
+    line-height: 1.75;
+  }
+
+  .cloud-definition {
+    position: relative;
+    padding-block: 71px 55px;
+  }
+
+  .cloud-definition::after {
+    position: absolute;
+    right: 1%;
+    bottom: 38px;
+    width: min(310px, 30vw);
+    height: 88px;
+    content: '';
+    border-top: 1px solid rgba(120, 144, 154, 0.24);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: rotate(-5deg);
+  }
+
+  .cloud-definition h2 {
+    max-width: 900px;
+    font-size: clamp(2rem, 4.4vw, 3.8rem);
+    letter-spacing: -0.04em;
+    line-height: 1.3;
+  }
+
+  .definition-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 730px;
+    margin-top: 29px;
+  }
+
+  .definition-grid p {
+    padding: 0 0 0 19px;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .cloud-generator-section,
+  .cloud-samples,
+  .cloud-open-history,
+  .cloud-participation,
+  .cloud-agreement-section {
+    padding-block: 66px;
+  }
+
+  .cloud-generator-section {
+    padding-top: 35px;
+  }
+
+  .cloud-section-heading {
+    gap: 28px;
+    margin-bottom: 27px;
+  }
+
+  .cloud-section-heading h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  .cloud-section-heading > p {
+    font-size: 0.83rem;
+    line-height: 1.72;
+  }
+
+  .cloud-section-heading.light h2 {
+    color: var(--ink);
+  }
+
+  .cloud-section-heading.light > p {
+    color: var(--ink-soft);
+  }
+
+  .cloud-generator-layout {
+    grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+    gap: 20px;
+  }
+
+  .cloud-generator {
+    gap: 16px;
+    padding: 26px 25px 23px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .cloud-generator label {
+    gap: 6px;
+  }
+
+  .cloud-generator label > span {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .cloud-generator label b,
+  .cloud-generator label em {
+    color: var(--brick);
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+  }
+
+  .cloud-generator input,
+  .cloud-generator textarea,
+  .cloud-generator select {
+    padding: 10px 11px;
+    background: var(--paper);
+    border-color: var(--line);
+    border-radius: 2px;
+    font-size: 0.82rem;
+    transition: border-color 160ms ease;
+  }
+
+  .cloud-generator input::placeholder,
+  .cloud-generator textarea::placeholder {
+    color: rgba(85, 96, 90, 0.64);
+  }
+
+  .bond-prompts {
+    gap: 5px;
+  }
+
+  .bond-prompts span {
+    padding: 3px 7px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.59rem;
+  }
+
+  .cloud-generator input:focus,
+  .cloud-generator textarea:focus,
+  .cloud-generator select:focus {
+    outline: 2px solid rgba(163, 77, 63, 0.28);
+    outline-offset: 2px;
+    border-color: var(--brick);
+    box-shadow: none;
+  }
+
+  .cloud-form-action {
+    gap: 15px;
+  }
+
+  .cloud-form-action .button {
+    min-height: 46px;
+  }
+
+  .cloud-form-action p {
+    font-size: 0.66rem;
+  }
+
+  .cloud-card {
+    min-height: 466px;
+    padding: 23px 24px 21px;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .cloud-card::before {
+    display: none;
+  }
+
+  .cloud-card-stamps {
+    gap: 6px;
+  }
+
+  .cloud-card-stamps span,
+  .cloud-card-type {
+    padding: 3px 7px;
+    color: var(--tea);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+  }
+
+  .cloud-card-stamps span:nth-child(2) {
+    color: var(--brick);
+    background: transparent;
+    border-color: rgba(163, 77, 63, 0.48);
+  }
+
+  .cloud-card-id {
+    margin-top: 12px;
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .cloud-card-mark {
+    top: 53px;
+    right: 27px;
+    width: 82px;
+    height: 82px;
+    color: var(--brick);
+    background: transparent;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 2.62rem;
+    transform: rotate(6deg);
+  }
+
+  .cloud-card h3 {
+    max-width: 100%;
+    margin: 57px 0 19px;
+    font-size: 1.9rem;
+    letter-spacing: -0.025em;
+  }
+
+  .cloud-card dl {
+    gap: 7px;
+  }
+
+  .cloud-card dl div {
+    grid-template-columns: 74px 1fr;
+    gap: 9px;
+  }
+
+  .cloud-card dt {
+    color: var(--tea);
+    font-size: 0.64rem;
+  }
+
+  .cloud-card dd {
+    font-size: 0.77rem;
+    line-height: 1.62;
+  }
+
+  .cloud-card-manifesto {
+    margin-top: 16px;
+    padding: 12px 0 0 13px;
+    border-top: 1px dashed var(--line-strong);
+    border-left: 2px solid var(--brick);
+    font-size: 0.9rem;
+    line-height: 1.66;
+  }
+
+  .cloud-card > small {
+    padding-top: 19px;
+    color: var(--ink-soft);
+    font-size: 0.59rem;
+  }
+
+  .generated-placeholder {
+    justify-content: center;
+    background: var(--paper);
+    border: 1px dashed var(--line-strong);
+    box-shadow: none;
+  }
+
+  .generated-placeholder .cloud-card-type {
+    align-self: flex-start;
+  }
+
+  .generated-placeholder .cloud-card-mark {
+    color: var(--mist);
+    opacity: 0.56;
+  }
+
+  .generated-placeholder h3 {
+    margin-top: 27px;
+  }
+
+  .generated-placeholder p {
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+
+  .generated-card {
+    overflow: visible;
+    animation: ticket-in 260ms ease-out both;
+  }
+
+  .generated-card::before,
+  .generated-card::after {
+    position: absolute;
+    z-index: 4;
+    top: 68%;
+    width: 20px;
+    height: 20px;
+    display: block;
+    content: '';
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .generated-card::before {
+    left: -11px;
+  }
+
+  .generated-card::after {
+    right: -11px;
+  }
+
+  .generated-card .cloud-card-mark {
+    animation: keepsake-stamp 340ms ease-out 70ms both;
+  }
+
+  @keyframes ticket-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes keepsake-stamp {
+    0% {
+      opacity: 0;
+      transform: rotate(12deg) scale(1.12);
+    }
+
+    70% {
+      opacity: 0.9;
+      transform: rotate(5deg) scale(0.96);
+    }
+
+    100% {
+      opacity: 1;
+      transform: rotate(6deg) scale(1);
+    }
+  }
+
+  .sample-cloud-grid {
+    gap: 18px;
+  }
+
+  .sample-cloud-card,
+  .sample-cloud-card:nth-child(2),
+  .sample-cloud-card:nth-child(3) {
+    min-height: 500px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--brick);
+    box-shadow: none;
+  }
+
+  .sample-cloud-card:nth-child(2) {
+    border-top-color: var(--mist);
+  }
+
+  .sample-cloud-card:nth-child(3) {
+    border-top-color: var(--ochre);
+  }
+
+  .sample-cloud-card .cloud-card-mark {
+    color: var(--brick);
+  }
+
+  .sample-cloud-card:nth-child(2) .cloud-card-mark {
+    color: var(--mist);
+  }
+
+  .sample-cloud-card:nth-child(3) .cloud-card-mark {
+    color: var(--ochre);
+  }
+
+  .cloud-guide-section {
+    padding-block: 69px;
+    color: var(--ink);
+    background: var(--paper-deep);
+    border-block: 1px solid var(--line);
+  }
+
+  .cloud-guide-grid {
+    gap: 18px;
+  }
+
+  .cloud-guide-card {
+    padding: 23px 21px 21px;
+    color: var(--ink);
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brick);
+  }
+
+  .cloud-guide-card:nth-child(2) {
+    border-left-color: var(--sage);
+  }
+
+  .cloud-guide-card:nth-child(3) {
+    border-left-color: var(--mist);
+  }
+
+  .cloud-guide-card > span {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .cloud-guide-card h3 {
+    margin: 25px 0 5px;
+    font-size: 1.52rem;
+  }
+
+  .cloud-guide-card > strong {
+    color: var(--brick);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .cloud-guide-card:nth-child(2) > strong {
+    color: var(--sage);
+  }
+
+  .cloud-guide-card:nth-child(3) > strong {
+    color: var(--mist);
+  }
+
+  .cloud-guide-card > p {
+    min-height: 90px;
+    margin: 13px 0 21px;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.72;
+  }
+
+  .cloud-guide-card > div {
+    gap: 0;
+  }
+
+  .cloud-guide-card a {
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.71rem;
+    font-weight: 600;
+  }
+
+  .cloud-guide-card a:hover {
+    color: var(--brick);
+  }
+
+  .open-history-grid {
+    gap: 13px;
+  }
+
+  .open-history-item {
+    position: relative;
+    min-height: 182px;
+    padding: 17px 18px 15px;
+    background: var(--paper-light);
+    border: 1px dashed var(--line-strong);
+    border-top: 2px solid var(--ochre);
+  }
+
+  .open-history-item:nth-child(2n) {
+    border-top-color: var(--brick);
+  }
+
+  .open-history-item:nth-child(3n) {
+    border-top-color: var(--sage);
+  }
+
+  .open-history-item:hover {
+    border-color: var(--line-strong);
+    background: var(--paper-deep);
+    transform: translateY(-2px);
+  }
+
+  .open-history-item > span b {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+  }
+
+  .open-history-item > span i {
+    padding: 2px 6px;
+    color: var(--brick);
+    background: transparent;
+    border: 1px solid rgba(163, 77, 63, 0.52);
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    font-weight: 500;
+    transform: rotate(1.5deg);
+  }
+
+  .open-history-item h3 {
+    margin: 23px 0 7px;
+    font-size: 1.15rem;
+  }
+
+  .open-history-item p {
+    font-size: 0.7rem;
+  }
+
+  .open-history-item > strong {
+    padding-top: 11px;
+    border-top-style: dashed;
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .open-history-empty {
+    padding: 21px 22px;
+    background: var(--paper);
+    border: 1px dashed var(--line-strong);
+    font-size: 0.78rem;
+  }
+
+  .participation-list {
+    gap: 11px;
+  }
+
+  .participation-row {
+    grid-template-columns: 54px 1fr;
+    gap: 19px;
+    padding: 22px 24px 22px 21px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--sage);
+  }
+
+  .participation-row.remote-list,
+  .participation-row.submit-list {
+    background: var(--paper-light);
+  }
+
+  .participation-row.submit-list {
+    border-left-color: var(--brick);
+  }
+
+  .participation-row > span {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .participation-row h3 {
+    font-size: 1.4rem;
+  }
+
+  .participation-row p {
+    font-size: 0.81rem;
+    line-height: 1.75;
+  }
+
+  .remote-list ul {
+    gap: 6px;
+    margin-top: 13px;
+  }
+
+  .remote-list li {
+    padding: 3px 8px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.64rem;
+  }
+
+  .participation-links {
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .participation-links a {
+    padding-bottom: 2px;
+    border-bottom-color: var(--line-strong);
+    font-size: 0.71rem;
+    font-weight: 600;
+  }
+
+  .participation-links a:hover {
+    color: var(--brick);
+    border-bottom-color: var(--brick);
+  }
+
+  .agreement-list {
+    gap: 13px;
+  }
+
+  .agreement-list li {
+    min-height: 174px;
+    padding: 18px 20px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brick);
+  }
+
+  .agreement-list li:nth-child(2) {
+    border-left-color: var(--mist);
+  }
+
+  .agreement-list span {
+    color: var(--brick);
+    font-family: var(--mono);
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+  }
+
+  .agreement-list li:nth-child(2) span {
+    color: var(--mist);
+  }
+
+  .agreement-list p {
+    margin-top: 27px;
+    font-size: 0.86rem;
+    line-height: 1.78;
+  }
+
+  .space-guide {
+    margin-bottom: 72px;
+    padding: 25px 27px;
+    background: var(--paper);
+    border: 1px dashed var(--line-strong);
+  }
+
+  .space-guide h2 {
+    font-size: 1.45rem;
+  }
+
+  .space-guide p {
+    font-size: 0.81rem;
+    line-height: 1.72;
+  }
+
+  .space-guide > span {
+    color: var(--brick);
+    font-size: 0.69rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .cloud-generator-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .cloud-definition::after {
+      right: 0;
+      width: 210px;
+    }
+
+    .sample-cloud-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sample-cloud-card:nth-child(3) {
+      grid-column: 1 / -1;
+    }
+
+    .cloud-guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cloud-guide-card > p {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cloud-hero .cloud-stamp {
+      width: 92px;
+      height: 92px;
+    }
+
+    .cloud-hero .cloud-stamp > strong {
+      font-size: 1.68rem;
+    }
+
+    .cloud-declaration {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .cloud-letter-wrap {
+      padding-top: 25px;
+    }
+
+    .cloud-letter {
+      padding: 24px 21px 25px;
+    }
+
+    .cloud-letter::before {
+      top: 14px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      font-size: 0.9rem;
+      opacity: 0.38;
+    }
+
+    .cloud-letter::after {
+      top: 32px;
+      right: 50px;
+      width: 20px;
+      opacity: 0.4;
+    }
+
+    .cloud-letter p {
+      font-size: 0.94rem;
+      line-height: 1.86;
+    }
+
+    .cloud-letter .letter-to {
+      padding-right: 34px;
+      font-size: 1.03rem;
+    }
+
+    .cloud-definition {
+      padding-block: 54px 44px;
+    }
+
+    .cloud-definition::after {
+      bottom: 18px;
+      width: 155px;
+      height: 58px;
+      opacity: 0.62;
+    }
+
+    .cloud-definition h2 {
+      font-size: clamp(1.78rem, 8.6vw, 2.35rem);
+    }
+
+    .definition-grid {
+      margin-top: 24px;
+    }
+
+    .definition-grid p {
+      padding-left: 15px;
+      font-size: 0.87rem;
+    }
+
+    .cloud-generator-section,
+    .cloud-samples,
+    .cloud-open-history,
+    .cloud-participation,
+    .cloud-agreement-section {
+      padding-block: 52px;
+    }
+
+    .cloud-generator-section {
+      padding-top: 23px;
+    }
+
+    .cloud-generator {
+      padding: 20px 17px;
+    }
+
+    .cloud-form-action {
+      gap: 12px;
+    }
+
+    .cloud-card {
+      min-height: 452px;
+      padding: 21px 19px 19px;
+    }
+
+    .generated-placeholder {
+      min-height: 310px;
+    }
+
+    .cloud-card-mark {
+      top: 51px;
+      right: 22px;
+      width: 72px;
+      height: 72px;
+      font-size: 2.27rem;
+    }
+
+    .cloud-card h3 {
+      max-width: 100%;
+      margin-top: 54px;
+      font-size: 1.72rem;
+    }
+
+    .generated-card::before,
+    .generated-card::after {
+      width: 18px;
+      height: 18px;
+    }
+
+    .sample-cloud-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sample-cloud-card:nth-child(3) {
+      grid-column: auto;
+    }
+
+    .sample-cloud-card,
+    .sample-cloud-card:nth-child(2),
+    .sample-cloud-card:nth-child(3) {
+      min-height: 466px;
+    }
+
+    .cloud-guide-section {
+      padding-block: 54px;
+    }
+
+    .cloud-guide-card {
+      padding: 21px 19px 18px;
+    }
+
+    .participation-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 20px 18px;
+    }
+
+    .agreement-list li {
+      min-height: 0;
+      padding: 17px 17px 19px;
+    }
+
+    .agreement-list p {
+      margin-top: 19px;
+    }
+
+    .space-guide {
+      margin-bottom: 54px;
+      padding: 21px 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .generated-card,
+    .generated-card .cloud-card-mark {
+      animation: none;
     }
   }
 </style>

@@ -213,4 +213,385 @@ const ideas = [
       grid-template-columns: 1fr;
     }
   }
+
+  /* Seed packet, field note and finished booklet */
+  .plant-stamp {
+    color: var(--sage);
+    background: var(--paper-light);
+    border-color: currentColor;
+  }
+
+  .plant-declaration-wrap {
+    margin-top: 0;
+  }
+
+  .plant-declaration {
+    gap: 14px;
+    padding: 14px 2px;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .plant-declaration strong {
+    padding: 4px 8px;
+    color: var(--sage);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+  }
+
+  .plant-declaration p {
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .content-section {
+    padding-block: 57px 84px;
+  }
+
+  .content-section-heading {
+    margin-bottom: 28px;
+  }
+
+  .content-section-heading h2 {
+    font-size: clamp(1.82rem, 3.5vw, 2.7rem);
+    letter-spacing: -0.03em;
+  }
+
+  .content-section-heading > p {
+    font-size: 0.84rem;
+    line-height: 1.72;
+  }
+
+  .plant-status-guide {
+    gap: 13px;
+    margin-bottom: 25px;
+  }
+
+  .plant-status-note,
+  .status-seed,
+  .status-tried,
+  .status-done {
+    --plant-accent: var(--sage);
+    position: relative;
+    min-height: 136px;
+    padding: 18px 19px 17px;
+    overflow: hidden;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 0;
+  }
+
+  .status-seed {
+    --plant-accent: var(--sage);
+    background-image: none;
+  }
+
+  .status-tried {
+    --plant-accent: var(--brick);
+    border-left: 3px solid var(--plant-accent);
+  }
+
+  .status-done {
+    --plant-accent: var(--ochre);
+    border-left: 6px double var(--plant-accent);
+  }
+
+  .plant-status-note::before,
+  .plant-status-note::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+  }
+
+  .status-seed::before {
+    top: 8px;
+    right: 15px;
+    left: 15px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .status-seed::after {
+    top: 0;
+    right: 20px;
+    width: 5px;
+    height: 5px;
+    background: var(--paper);
+    border-radius: 50%;
+    box-shadow: 8px 0 0 var(--paper), 16px 0 0 var(--paper);
+  }
+
+  .status-tried::after {
+    top: 23px;
+    left: 7px;
+    width: 6px;
+    height: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    box-shadow: 0 31px 0 var(--paper), 0 31px 0 1px var(--line-strong);
+  }
+
+  .status-done::before {
+    top: 0;
+    bottom: 0;
+    left: 4px;
+    border-left: 1px dashed rgba(170, 145, 87, 0.46);
+  }
+
+  .plant-status-note > span {
+    padding: 3px 7px;
+    color: var(--plant-accent);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transform: rotate(-2deg);
+  }
+
+  .status-tried > span,
+  .status-done > span {
+    margin-left: 8px;
+  }
+
+  .plant-status-note p {
+    margin-top: 11px;
+    font-size: 0.78rem;
+    line-height: 1.72;
+  }
+
+  .proposal-grid {
+    gap: 21px 18px;
+  }
+
+  .proposal-card,
+  .idea-seed,
+  .idea-tried,
+  .idea-done {
+    --plant-accent: var(--sage);
+    position: relative;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .proposal-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 8px 22px rgba(60, 50, 40, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .idea-tried {
+    --plant-accent: var(--brick);
+    border-left: 3px solid var(--plant-accent);
+  }
+
+  .idea-done {
+    --plant-accent: var(--ochre);
+    border-left: 6px double var(--plant-accent);
+    box-shadow: -5px 5px 0 var(--paper-deep), -5px 5px 0 1px var(--line);
+  }
+
+  .idea-seed::before {
+    position: absolute;
+    z-index: 3;
+    top: 5px;
+    right: 15px;
+    left: 15px;
+    content: '';
+    border-top: 1px dashed var(--line-strong);
+    pointer-events: none;
+  }
+
+  .idea-seed .proposal-top {
+    padding-top: 14px;
+  }
+
+  .proposal-top {
+    min-height: 51px;
+    padding: 11px 17px 9px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proposal-top > span:first-child {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .proposal-status {
+    padding: 3px 7px;
+    color: var(--plant-accent);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    transform: rotate(1.5deg);
+  }
+
+  .proposal-art,
+  .idea-seed .proposal-art,
+  .idea-tried .proposal-art,
+  .idea-done .proposal-art {
+    height: 151px;
+    color: var(--plant-accent);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proposal-art::before {
+    width: 78px;
+    height: 78px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+  }
+
+  .proposal-art span {
+    color: var(--plant-accent);
+    font-size: 3.05rem;
+    transform: rotate(-3deg);
+  }
+
+  .proposal-art i {
+    right: 20px;
+    bottom: 17px;
+    width: 15px;
+    height: 19px;
+    background: transparent;
+    border: 1px solid var(--plant-accent);
+    border-radius: 70% 0 70% 70%;
+    opacity: 0.58;
+    transform: rotate(24deg);
+  }
+
+  .idea-seed .proposal-art {
+    border-bottom-style: dashed;
+  }
+
+  .idea-tried .proposal-art::after {
+    position: absolute;
+    top: 18px;
+    left: 13px;
+    width: 5px;
+    height: 5px;
+    content: '';
+    background: var(--paper-light);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    box-shadow: 0 27px 0 var(--paper-light), 0 27px 0 1px var(--line-strong), 0 54px 0 var(--paper-light), 0 54px 0 1px var(--line-strong), 0 81px 0 var(--paper-light), 0 81px 0 1px var(--line-strong);
+  }
+
+  .proposal-copy {
+    padding: 20px 19px 17px;
+  }
+
+  .proposal-copy h3 {
+    margin-bottom: 9px;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .proposal-copy p {
+    font-size: 0.82rem;
+    line-height: 1.76;
+  }
+
+  .proposal-footer {
+    display: grid;
+    gap: 0;
+    margin: 0 19px;
+    padding: 14px 0 17px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .proposal-example b {
+    color: var(--tea);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+
+  .proposal-example small {
+    margin-top: 3px;
+    font-size: 0.62rem;
+    line-height: 1.55;
+  }
+
+  .proposal-takeaway {
+    margin-top: 11px;
+    padding: 9px 11px 9px 13px;
+    background: var(--paper);
+    border: 0;
+    border-left: 2px solid var(--plant-accent);
+    color: var(--ink-soft);
+    font-size: 0.71rem;
+    line-height: 1.66;
+  }
+
+  .proposal-takeaway strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .plant-status-guide {
+      grid-template-columns: 1fr;
+    }
+
+    .plant-status-note {
+      min-height: 0;
+    }
+
+    .proposal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proposal-card:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-hero h1 {
+      font-size: 2.25rem;
+      letter-spacing: -0.04em;
+    }
+
+    .plant-declaration {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .content-section {
+      padding-block: 46px 64px;
+    }
+
+    .content-section-heading {
+      gap: 13px;
+    }
+
+    .proposal-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .proposal-card:last-child {
+      grid-column: auto;
+    }
+
+    .proposal-art {
+      height: 140px;
+    }
+  }
 </style>
